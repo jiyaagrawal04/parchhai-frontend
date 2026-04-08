@@ -1,0 +1,3112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Parchhai — Chic. Classic. Cultural.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=DM+Sans:wght@300;400;500&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&display=swap" rel="stylesheet"/>
+<style>
+/* ============================================================
+   DESIGN TOKENS
+   ============================================================ */
+:root{
+  --tc:#C8541A;   /* terracotta */
+  --esp:#3D1A0A;  /* espresso */
+  --cr:#FDF6EE;   /* cream */
+  --tp:#E8DDD4;   /* taupe */
+  --ltp:#F5EDE4;  /* light taupe */
+  --mu:#9A7B6B;   /* muted */
+  --gld:#B8956A;  /* gold */
+  --shd:#1C1412;  /* shadow */
+}
+
+/* ============================================================
+   RESET & BASE
+   ============================================================ */
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  font-family:'DM Sans',sans-serif;
+  background:var(--cr);
+  color:var(--esp);
+  overflow-x:hidden;
+  cursor:none;
+}
+a{text-decoration:none;color:inherit;}
+ul{list-style:none;}
+img{max-width:100%;display:block;}
+button,input,select,textarea{font-family:'DM Sans',sans-serif;}
+
+/* ============================================================
+   CUSTOM CURSOR
+   ============================================================ */
+.cur{
+  position:fixed;width:12px;height:12px;
+  background:var(--tc);border-radius:50%;
+  pointer-events:none;z-index:100001;
+  transform:translate(-50%,-50%);
+  mix-blend-mode:multiply;
+  transition:transform .15s ease,width .2s,height .2s;
+}
+.cur-ring{
+  position:fixed;width:36px;height:36px;
+  border:1.5px solid var(--tc);border-radius:50%;
+  pointer-events:none;z-index:100000;
+  transform:translate(-50%,-50%);
+  opacity:.45;
+  transition:transform .25s ease,opacity .2s;
+}
+.cur.grow{width:22px;height:22px;}
+.cur-ring.grow{opacity:.15;}
+
+/* ============================================================
+   SCROLL REVEAL
+   ============================================================ */
+.reveal{
+  opacity:0;
+  transform:translateY(30px);
+  transition:opacity .75s ease,transform .75s ease;
+}
+.reveal.visible{opacity:1;transform:translateY(0);}
+.reveal-d1{transition-delay:.1s;}
+.reveal-d2{transition-delay:.2s;}
+.reveal-d3{transition-delay:.3s;}
+.reveal-d4{transition-delay:.4s;}
+
+/* ============================================================
+   NAVBAR
+   ============================================================ */
+#nav{
+  position:fixed;top:0;left:0;width:100%;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:18px 5%;z-index:1000;
+  transition:background .4s,box-shadow .4s,border-color .4s;
+  border-bottom:1px solid transparent;
+}
+#nav.scrolled{
+  background:rgba(253,246,238,.96);
+  backdrop-filter:blur(12px);
+  border-bottom-color:rgba(200,84,26,.15);
+  box-shadow:0 2px 24px rgba(61,26,10,.06);
+}
+.nav-logo img{height:40px;width:auto;}
+.nav-logo-text{
+  font-family:'Playfair Display',serif;
+  font-size:1.6rem;font-weight:700;color:var(--cr);
+  letter-spacing:-.02em;
+}
+.nav-logo-text span{color:var(--tc);}
+#nav.scrolled .nav-logo-text{color:var(--esp);}
+.nav-links{
+  display:flex;gap:2rem;
+}
+.nav-links a{
+  font-size:.78rem;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--cr);
+  font-weight:500;position:relative;
+  transition:color .3s;
+}
+#nav.scrolled .nav-links a{color:var(--esp);}
+.nav-links a::after{
+  content:'';position:absolute;bottom:-3px;left:0;
+  width:0;height:1px;background:var(--tc);
+  transition:width .3s;
+}
+.nav-links a:hover::after{width:100%;}
+.nav-links a:hover{color:var(--tc);}
+.nav-icons{display:flex;gap:1.1rem;align-items:center;}
+.nav-icon{
+  background:none;border:none;cursor:none;
+  font-size:1.25rem;color:var(--cr);
+  position:relative;transition:color .3s;
+}
+#nav.scrolled .nav-icon{color:var(--esp);}
+.nav-icon:hover{color:var(--tc);}
+.badge{
+  position:absolute;top:-6px;right:-6px;
+  background:var(--tc);color:#fff;
+  font-size:.5rem;width:14px;height:14px;
+  border-radius:50%;display:flex;align-items:center;justify-content:center;
+  font-weight:700;
+}
+.badge.pop{animation:badgePop .3s ease;}
+@keyframes badgePop{0%,100%{transform:scale(1)}50%{transform:scale(1.5)}}
+.hamburger{
+  display:none;flex-direction:column;gap:5px;
+  background:none;border:none;cursor:none;
+}
+.hamburger span{width:22px;height:1.5px;background:var(--cr);transition:all .3s;}
+#nav.scrolled .hamburger span{background:var(--esp);}
+
+/* mobile menu */
+#mobile-menu{
+  position:fixed;inset:0;
+  background:var(--cr);z-index:999;
+  display:flex;flex-direction:column;
+  align-items:center;justify-content:center;
+  gap:2.5rem;
+  transform:translateX(100%);
+  transition:transform .4s ease;
+}
+#mobile-menu.open{transform:translateX(0);}
+#mobile-menu a{
+  font-family:'Playfair Display',serif;
+  font-size:2rem;color:var(--esp);
+}
+#mobile-menu a:hover{color:var(--tc);}
+#menu-close{
+  position:absolute;top:20px;right:5%;
+  background:none;border:none;cursor:none;
+  font-size:1.5rem;color:var(--esp);
+}
+
+/* ============================================================
+   PAGE SYSTEM
+   ============================================================ */
+.page{display:none;}
+.page.active{display:block;}
+
+/* ============================================================
+   BUTTONS
+   ============================================================ */
+.btn{
+  display:inline-flex;align-items:center;gap:.65rem;
+  padding:1rem 2.2rem;font-size:.78rem;
+  letter-spacing:.14em;text-transform:uppercase;
+  font-weight:500;border:none;cursor:none;
+  transition:all .35s ease;position:relative;
+  overflow:hidden;
+}
+.btn-primary{
+  background:var(--esp);color:var(--cr);
+}
+.btn-primary::before{
+  content:'';position:absolute;inset:0;
+  background:var(--tc);
+  transform:translateX(-100%);
+  transition:transform .35s ease;
+}
+.btn-primary:hover::before{transform:translateX(0);}
+.btn-primary span,.btn-primary .arr{position:relative;z-index:1;}
+.btn-primary:hover .arr{transform:translateX(4px);}
+.btn-outline{
+  background:transparent;color:var(--esp);
+  border:1.5px solid var(--esp);
+}
+.btn-outline:hover{background:var(--esp);color:var(--cr);}
+.btn-tc{background:var(--tc);color:var(--cr);}
+.btn-tc:hover{background:var(--esp);}
+
+/* ============================================================
+   SHARED SECTION STYLES
+   ============================================================ */
+.section{padding:80px 5%;max-width:1400px;margin:0 auto;}
+.section-full{padding:80px 5%;}
+.sec-eye{
+  font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--tc);font-weight:500;margin-bottom:1.2rem;
+  display:flex;align-items:center;gap:.8rem;
+}
+.sec-eye::before{content:'';width:32px;height:1px;background:var(--tc);}
+.sec-title{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(1.8rem,3.5vw,2.8rem);
+  color:var(--esp);line-height:1.08;
+}
+.sec-title em{font-style:italic;color:var(--tc);}
+.sec-sub{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.1rem;color:var(--mu);
+  font-style:italic;margin-top:.6rem;line-height:1.6;
+}
+
+/* ============================================================
+   PRODUCT CARD
+   ============================================================ */
+.p-grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:1.6rem;
+}
+.p-card{
+  cursor:none;position:relative;
+  background:var(--cr);
+}
+.p-img{
+  aspect-ratio:4/5;position:relative;
+  overflow:hidden;background:var(--ltp);
+}
+.p-img-inner{
+  width:100%;height:100%;
+  transition:transform .55s ease;
+  display:flex;align-items:center;justify-content:center;
+}
+.p-card:hover .p-img-inner{transform:scale(1.04);}
+.p-overlay{
+  position:absolute;inset:0;
+  background:rgba(28,20,18,.45);
+  display:flex;align-items:center;justify-content:center;
+  opacity:0;transition:opacity .35s;
+}
+.p-card:hover .p-overlay{opacity:1;}
+.p-qv{
+  color:var(--cr);font-size:.7rem;
+  letter-spacing:.18em;text-transform:uppercase;
+  border-bottom:1px solid var(--tc);padding-bottom:2px;
+}
+.p-wish{
+  position:absolute;top:.9rem;right:.9rem;
+  width:32px;height:32px;background:var(--cr);
+  border:none;cursor:none;font-size:.9rem;
+  display:flex;align-items:center;justify-content:center;
+  opacity:0;transform:translateY(-4px);
+  transition:all .3s;
+  box-shadow:0 2px 12px rgba(61,26,10,.1);
+}
+.p-card:hover .p-wish{opacity:1;transform:translateY(0);}
+.p-wish.wishlisted{opacity:1 !important;color:var(--tc);}
+.p-badge{
+  position:absolute;top:.9rem;left:.9rem;
+  font-size:.58rem;letter-spacing:.14em;text-transform:uppercase;
+  font-weight:700;padding:.3rem .75rem;
+}
+.badge-new{background:var(--tc);color:var(--cr);}
+.badge-sale{background:var(--esp);color:var(--cr);}
+.p-info{padding:.9rem 0 0;}
+.p-name{
+  font-family:'Playfair Display',serif;
+  font-size:1rem;color:var(--esp);margin-bottom:.2rem;
+}
+.p-desc{font-size:.75rem;color:var(--mu);margin-bottom:.4rem;}
+.p-price{display:flex;align-items:center;gap:.5rem;margin-bottom:.5rem;}
+.p-price-main{font-size:.92rem;font-weight:600;color:var(--tc);}
+.p-price-old{font-size:.78rem;color:var(--mu);text-decoration:line-through;}
+.p-atc{
+  width:100%;padding:.6rem;background:var(--esp);
+  color:var(--cr);border:none;cursor:none;
+  font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;
+  font-weight:500;opacity:0;transform:translateY(5px);
+  transition:all .3s;
+}
+.p-card:hover .p-atc{opacity:1;transform:translateY(0);}
+.p-atc:hover{background:var(--tc);}
+
+/* Skeleton */
+.skeleton{
+  background:linear-gradient(90deg,var(--tp) 25%,var(--ltp) 50%,var(--tp) 75%);
+  background-size:200% 100%;
+  animation:shimmer 1.5s infinite;
+}
+@keyframes shimmer{0%{background-position:200%}100%{background-position:-200%}}
+
+/* ============================================================
+   TOAST
+   ============================================================ */
+#toast{
+  position:fixed;bottom:2rem;right:2rem;
+  background:var(--esp);color:var(--cr);
+  padding:.9rem 1.5rem;z-index:9000;
+  font-size:.8rem;letter-spacing:.05em;
+  opacity:0;transform:translateY(10px);
+  transition:all .35s ease;pointer-events:none;
+  box-shadow:0 8px 32px rgba(28,20,18,.2);
+}
+#toast.show{opacity:1;transform:translateY(0);}
+
+/* WhatsApp float */
+#wa-btn{
+  position:fixed;bottom:2rem;left:2rem;
+  width:56px;height:56px;border-radius:50%;
+  background:#25D366;color:#fff;
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.5rem;cursor:none;z-index:8000;
+  box-shadow:0 4px 20px rgba(37,211,102,.4);
+  animation:waPulse 2s ease-in-out infinite;
+  text-decoration:none;
+}
+@keyframes waPulse{
+  0%,100%{box-shadow:0 4px 20px rgba(37,211,102,.4);}
+  50%{box-shadow:0 4px 32px rgba(37,211,102,.65);}
+}
+#wa-btn:hover::after{
+  content:'Chat with us';
+  position:absolute;left:66px;
+  background:var(--esp);color:var(--cr);
+  padding:.4rem .8rem;font-size:.7rem;white-space:nowrap;
+  letter-spacing:.08em;
+}
+
+/* ============================================================
+   HOME — HERO
+   ============================================================ */
+.hero{
+  min-height:100vh;display:grid;
+  grid-template-columns:1fr 1fr;
+  position:relative;overflow:hidden;
+}
+.hero-left{
+  display:flex;flex-direction:column;justify-content:center;
+  padding:10% 8% 10% 8%;
+  position:relative;z-index:2;
+  background:var(--esp);
+}
+.hero-title{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(2.8rem,5vw,5rem);
+  line-height:1.04;font-weight:700;
+  color:var(--cr);margin-bottom:.4rem;
+}
+.hero-title em{font-style:italic;color:var(--tc);}
+.hero-sub{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.2rem;color:var(--tp);
+  font-style:italic;font-weight:300;
+  margin:1.2rem 0 2.5rem;line-height:1.65;
+  max-width:400px;
+}
+.hero-ctas{display:flex;gap:1rem;flex-wrap:wrap;}
+.hero-right{
+  background:var(--ltp);
+  position:relative;overflow:hidden;
+}
+.hero-blob{
+  position:absolute;width:360px;height:360px;
+  background:linear-gradient(135deg,var(--tp) 0%,var(--tc) 100%);
+  border-radius:60% 40% 70% 30% / 50% 60% 40% 50%;
+  opacity:.18;top:50%;left:50%;
+  transform:translate(-50%,-50%);
+  animation:blobMorph 8s ease-in-out infinite;
+}
+@keyframes blobMorph{
+  0%,100%{border-radius:60% 40% 70% 30% / 50% 60% 40% 50%;}
+  33%{border-radius:40% 60% 50% 50% / 60% 30% 70% 40%;}
+  66%{border-radius:70% 30% 40% 60% / 40% 70% 30% 60%;}
+}
+.hero-img-card{
+  position:absolute;top:50%;left:50%;
+  transform:translate(-50%,-50%);
+  width:260px;height:380px;
+  background:linear-gradient(160deg,var(--tp) 0%,var(--tc) 60%,var(--esp) 100%);
+  box-shadow:28px 28px 70px rgba(61,26,10,.2);
+  display:flex;align-items:flex-end;padding:1.5rem;
+  z-index:1;
+}
+.hero-img-card span{
+  font-family:'Cormorant Garamond',serif;
+  color:var(--cr);font-style:italic;font-size:.9rem;
+}
+.hero-accent{
+  position:absolute;bottom:12%;right:8%;
+  background:var(--cr);padding:1rem 1.4rem;
+  box-shadow:0 8px 32px rgba(61,26,10,.14);z-index:2;
+}
+.hero-accent .lbl{
+  font-size:.58rem;letter-spacing:.18em;
+  text-transform:uppercase;color:var(--mu);margin-bottom:.3rem;
+}
+.hero-accent .val{
+  font-family:'Playfair Display',serif;
+  font-size:1rem;color:var(--esp);
+}
+.hero-scroll{
+  position:absolute;bottom:2.5rem;left:50%;
+  transform:translateX(-50%);z-index:10;
+  display:flex;flex-direction:column;align-items:center;gap:.4rem;
+}
+.hero-scroll-line{
+  width:1px;height:44px;
+  background:linear-gradient(to bottom,var(--tc),transparent);
+  animation:scrollPulse 2s ease-in-out infinite;
+}
+@keyframes scrollPulse{
+  0%,100%{opacity:1;transform:scaleY(1);}
+  50%{opacity:.35;transform:scaleY(.55);}
+}
+.hero-scroll span{
+  font-size:.58rem;letter-spacing:.22em;
+  text-transform:uppercase;color:var(--mu);
+}
+
+/* ============================================================
+   TICKER
+   ============================================================ */
+.ticker{
+  background:var(--esp);padding:.9rem 0;
+  overflow:hidden;border-top:1px solid rgba(200,84,26,.25);
+}
+.ticker-inner{
+  display:flex;gap:3rem;
+  animation:tickerRoll 22s linear infinite;
+  white-space:nowrap;
+}
+.ticker-inner span{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1rem;color:var(--tp);font-style:italic;
+}
+.ticker-inner .dot{color:var(--tc);font-style:normal;}
+@keyframes tickerRoll{
+  0%{transform:translateX(0);}
+  100%{transform:translateX(-50%);}
+}
+
+/* ============================================================
+   BRAND STORY (home)
+   ============================================================ */
+.story-grid{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:5rem;align-items:center;
+}
+.story-text p{
+  font-size:.88rem;color:var(--mu);line-height:1.9;
+  margin-bottom:1rem;
+}
+.pull-quote{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.25rem;font-style:italic;color:var(--esp);
+  border-left:2px solid var(--tc);
+  padding-left:1.4rem;margin:1.8rem 0;line-height:1.6;
+}
+.story-img{
+  aspect-ratio:3/4;
+  background:linear-gradient(160deg,var(--tp) 0%,var(--tc) 60%,var(--esp) 100%);
+  position:relative;
+}
+.story-img-overlay{
+  position:absolute;inset:0;
+  background:linear-gradient(to top,rgba(61,26,10,.55) 0%,transparent 60%);
+}
+
+/* ============================================================
+   COLLECTIONS
+   ============================================================ */
+.coll-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:1.5rem;
+}
+.coll-card{
+  position:relative;overflow:hidden;cursor:none;
+}
+.coll-visual{
+  aspect-ratio:3/4;position:relative;overflow:hidden;
+}
+.coll-visual-inner{
+  width:100%;height:100%;
+  transition:transform .6s ease;
+}
+.coll-card:hover .coll-visual-inner{transform:scale(1.06);}
+.coll-card:nth-child(2){margin-top:3rem;}
+.coll-card:nth-child(3){margin-top:1.5rem;}
+.cv1{background:linear-gradient(160deg,#E8C4A8 0%,#C8541A 60%,#3D1A0A 100%);}
+.cv2{background:linear-gradient(160deg,#3D1A0A 0%,#C8541A 100%);}
+.cv3{background:linear-gradient(160deg,#E8DDD4 0%,#9A7B6B 80%,#3D1A0A 100%);}
+.coll-info{
+  position:absolute;bottom:0;left:0;right:0;
+  background:linear-gradient(to top,rgba(28,20,18,.85) 0%,transparent 100%);
+  padding:2rem 1.5rem 1.5rem;
+  opacity:0;transition:opacity .35s;
+}
+.coll-card:hover .coll-info{opacity:1;}
+.coll-name{
+  font-family:'Playfair Display',serif;
+  color:var(--cr);font-size:1.2rem;margin-bottom:.3rem;
+}
+.coll-tag{
+  font-family:'Cormorant Garamond',serif;
+  color:var(--tp);font-style:italic;font-size:.95rem;
+  margin-bottom:.8rem;display:block;
+}
+.coll-link{
+  font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--cr);border-bottom:1px solid var(--tc);
+  padding-bottom:2px;transition:color .3s;
+}
+.coll-link:hover{color:var(--tc);}
+.coll-label{
+  position:absolute;top:1rem;left:1rem;
+  background:var(--cr);color:var(--esp);
+  font-size:.6rem;letter-spacing:.18em;text-transform:uppercase;
+  font-weight:700;padding:.3rem .8rem;
+}
+
+/* ============================================================
+   ARTISANS
+   ============================================================ */
+.artisan-bg{background:var(--ltp);}
+.artisan-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:2rem;margin-top:3rem;
+}
+.artisan-card{
+  text-align:center;padding:2.5rem 2rem;
+  background:var(--cr);
+  box-shadow:0 4px 24px rgba(61,26,10,.06);
+  transition:transform .35s,box-shadow .35s;
+}
+.artisan-card:hover{
+  transform:translateY(-6px);
+  box-shadow:0 12px 40px rgba(61,26,10,.1);
+}
+.artisan-portrait{
+  width:100px;height:100px;border-radius:50%;
+  margin:0 auto 1.2rem;
+  border:3px solid var(--tp);
+}
+.artisan-name{
+  font-family:'Playfair Display',serif;
+  font-size:1.1rem;color:var(--esp);margin-bottom:.25rem;
+}
+.artisan-craft{
+  font-size:.75rem;color:var(--tc);
+  letter-spacing:.1em;text-transform:uppercase;
+  margin-bottom:.8rem;
+}
+.artisan-story{
+  font-size:.82rem;color:var(--mu);
+  line-height:1.75;margin-bottom:1rem;
+}
+.artisan-quote{
+  font-family:'Cormorant Garamond',serif;
+  font-style:italic;font-size:1rem;color:var(--esp);
+  line-height:1.5;
+}
+
+/* ============================================================
+   EMAIL BANNER
+   ============================================================ */
+.email-banner{
+  background:var(--esp);padding:5rem 5%;text-align:center;
+}
+.email-banner h2{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(1.8rem,3vw,2.6rem);color:var(--cr);
+  margin-bottom:.5rem;
+}
+.email-banner .sec-sub{color:var(--tp);margin-bottom:2.5rem;}
+.email-form{
+  display:flex;max-width:440px;margin:0 auto 1rem;
+}
+.email-form input{
+  flex:1;padding:1rem 1.2rem;
+  border:none;background:rgba(255,255,255,.1);
+  color:var(--cr);font-size:.85rem;outline:none;
+  border:1px solid rgba(232,221,212,.2);
+  border-right:none;
+}
+.email-form input::placeholder{color:rgba(232,221,212,.5);}
+.email-form input:focus{border-color:var(--tc);}
+.email-form button{
+  padding:1rem 1.8rem;background:var(--tc);
+  color:var(--cr);border:none;cursor:none;
+  font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;
+  font-weight:500;transition:background .3s;white-space:nowrap;
+}
+.email-form button:hover{background:var(--cr);color:var(--esp);}
+.email-fine{
+  font-size:.7rem;color:rgba(232,221,212,.4);
+  letter-spacing:.08em;
+}
+
+/* ============================================================
+   INSTAGRAM
+   ============================================================ */
+.ig-strip{padding:5rem 5%;}
+.ig-grid{
+  display:grid;grid-template-columns:repeat(6,1fr);
+  gap:.5rem;margin-top:2rem;
+}
+.ig-tile{
+  aspect-ratio:1;position:relative;overflow:hidden;cursor:none;
+}
+.ig-tile-inner{
+  width:100%;height:100%;
+  transition:transform .5s;
+}
+.ig1{background:linear-gradient(135deg,var(--tc) 0%,var(--esp) 100%);}
+.ig2{background:linear-gradient(135deg,var(--tp) 0%,var(--tc) 100%);}
+.ig3{background:linear-gradient(135deg,var(--esp) 0%,var(--tc) 100%);}
+.ig4{background:linear-gradient(135deg,var(--ltp) 0%,var(--mu) 100%);}
+.ig5{background:linear-gradient(135deg,var(--tc) 0%,var(--tp) 100%);}
+.ig6{background:linear-gradient(135deg,var(--mu) 0%,var(--esp) 100%);}
+.ig-tile:hover .ig-tile-inner{transform:scale(1.06);}
+.ig-overlay{
+  position:absolute;inset:0;
+  background:rgba(200,84,26,.7);
+  display:flex;align-items:center;justify-content:center;
+  opacity:0;transition:opacity .35s;
+  font-size:1.4rem;color:#fff;
+}
+.ig-tile:hover .ig-overlay{opacity:1;}
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+footer{background:var(--shd);padding:4rem 5% 2rem;}
+.footer-top{
+  display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;
+  gap:3rem;margin-bottom:3rem;
+}
+.footer-brand-name{
+  font-family:'Playfair Display',serif;
+  font-size:1.4rem;color:var(--cr);margin-bottom:.5rem;
+}
+.footer-brand-name span{color:var(--tc);}
+.footer-tagline{
+  font-family:'Cormorant Garamond',serif;
+  font-style:italic;font-size:1rem;color:var(--tp);
+  margin-bottom:1.2rem;line-height:1.5;
+}
+.footer-socials{display:flex;gap:.7rem;margin-top:1.2rem;}
+.fsocial{
+  width:34px;height:34px;border:1px solid rgba(232,221,212,.25);
+  color:var(--tp);display:flex;align-items:center;justify-content:center;
+  font-size:.85rem;cursor:none;transition:all .3s;text-decoration:none;
+}
+.fsocial:hover{border-color:var(--tc);color:var(--tc);}
+.footer-col h4{
+  font-size:.62rem;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--tc);margin-bottom:1.1rem;font-weight:600;
+}
+.footer-col li{margin-bottom:.6rem;}
+.footer-col a{
+  font-size:.78rem;color:var(--tp);transition:color .3s;
+}
+.footer-col a:hover{color:var(--cr);}
+.footer-email{display:flex;margin-top:1rem;}
+.footer-email input{
+  flex:1;padding:.7rem 1rem;
+  background:rgba(255,255,255,.07);border:1px solid rgba(232,221,212,.15);
+  color:var(--cr);font-size:.78rem;outline:none;border-right:none;
+}
+.footer-email input::placeholder{color:rgba(232,221,212,.3);}
+.footer-email button{
+  padding:.7rem 1rem;background:var(--tc);
+  color:var(--cr);border:none;cursor:none;font-size:.7rem;
+  letter-spacing:.12em;text-transform:uppercase;transition:background .3s;
+}
+.footer-email button:hover{background:var(--cr);color:var(--esp);}
+.footer-bottom{
+  border-top:1px solid rgba(232,221,212,.1);
+  padding-top:1.4rem;
+  display:flex;justify-content:space-between;align-items:center;
+}
+.footer-bottom p{font-size:.72rem;color:rgba(232,221,212,.35);}
+.footer-bottom a{color:rgba(232,221,212,.35);transition:color .3s;}
+.footer-bottom a:hover{color:var(--cr);}
+
+/* ============================================================
+   SHOP PAGE
+   ============================================================ */
+.shop-header{
+  background:var(--ltp);padding:3.5rem 5%;
+  text-align:center;
+  border-bottom:1px solid var(--tp);
+}
+.shop-layout{
+  display:grid;grid-template-columns:220px 1fr;
+  gap:2.5rem;padding:2.5rem 5%;max-width:1400px;margin:0 auto;
+}
+.filters{
+  border-right:1px solid var(--tp);
+  padding-right:2rem;position:sticky;top:90px;height:fit-content;
+}
+.filter-grp{margin-bottom:2rem;}
+.filter-grp-title{
+  font-size:.63rem;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--esp);font-weight:600;margin-bottom:.9rem;
+}
+.filter-opt{
+  display:flex;align-items:center;gap:.6rem;
+  cursor:none;font-size:.8rem;color:var(--mu);
+  margin-bottom:.45rem;transition:color .3s;
+}
+.filter-opt:hover{color:var(--esp);}
+.filter-opt input[type=checkbox]{
+  appearance:none;width:14px;height:14px;
+  border:1.5px solid var(--tp);cursor:none;
+  position:relative;transition:all .2s;flex-shrink:0;
+}
+.filter-opt input[type=checkbox]:checked{
+  background:var(--tc);border-color:var(--tc);
+}
+.filter-opt input[type=checkbox]:checked::after{
+  content:'✓';position:absolute;top:50%;left:50%;
+  transform:translate(-50%,-50%);color:#fff;font-size:8px;
+}
+.color-sw{display:flex;flex-wrap:wrap;gap:.5rem;}
+.sw{
+  width:22px;height:22px;border-radius:50%;cursor:none;
+  border:2px solid transparent;transition:border-color .2s;
+}
+.sw:hover,.sw.active{border-color:var(--esp);}
+.range-wrap{display:flex;flex-direction:column;gap:.4rem;}
+.range-slider{
+  width:100%;appearance:none;height:2px;
+  background:var(--tp);outline:none;cursor:none;
+}
+.range-slider::-webkit-slider-thumb{
+  appearance:none;width:14px;height:14px;
+  background:var(--tc);border-radius:50%;cursor:none;
+}
+.range-labels{
+  display:flex;justify-content:space-between;
+  font-size:.72rem;color:var(--mu);
+}
+.sort-bar{
+  display:flex;align-items:center;gap:1rem;
+  margin-bottom:1.5rem;flex-wrap:wrap;
+}
+.sort-select{
+  background:var(--cr);border:1px solid var(--tp);
+  padding:.5rem 1rem;font-size:.75rem;color:var(--esp);
+  cursor:none;outline:none;margin-left:auto;
+}
+.result-count{font-size:.78rem;color:var(--mu);}
+#shop-error{display:none;text-align:center;padding:3rem;}
+#shop-error p{
+  font-family:'Cormorant Garamond',serif;
+  font-style:italic;font-size:1.2rem;color:var(--mu);
+  margin-bottom:1rem;
+}
+
+/* ============================================================
+   PRODUCT DETAIL PAGE
+   ============================================================ */
+.pd-grid{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:4rem;padding:3rem 5%;max-width:1200px;margin:0 auto;
+}
+.pd-gallery{display:flex;gap:1rem;}
+.gallery-thumbs{display:flex;flex-direction:column;gap:.6rem;}
+.g-thumb{
+  width:70px;height:92px;border:2px solid transparent;
+  cursor:none;overflow:hidden;transition:border-color .3s;flex-shrink:0;
+}
+.g-thumb.active,.g-thumb:hover{border-color:var(--tc);}
+.g-main{
+  flex:1;aspect-ratio:3/4;
+  background:linear-gradient(160deg,var(--tp) 0%,var(--tc) 60%,var(--esp) 100%);
+  cursor:zoom-in;position:relative;overflow:hidden;
+  transition:transform .3s;
+}
+.g-main.zoomed{cursor:zoom-out;}
+.g-zoom-hint{
+  position:absolute;bottom:1rem;right:1rem;
+  background:rgba(253,246,238,.88);
+  padding:.35rem .75rem;font-size:.6rem;
+  letter-spacing:.12em;text-transform:uppercase;color:var(--mu);
+}
+.pd-right{}
+.pd-breadcrumb{
+  font-size:.7rem;color:var(--mu);
+  margin-bottom:1rem;display:flex;gap:.4rem;align-items:center;
+}
+.pd-breadcrumb a{transition:color .3s;}
+.pd-breadcrumb a:hover{color:var(--tc);}
+.pd-title{
+  font-family:'Playfair Display',serif;
+  font-size:2.1rem;color:var(--esp);margin-bottom:.4rem;line-height:1.1;
+}
+.pd-sub{font-size:.8rem;color:var(--mu);margin-bottom:1rem;}
+.pd-rating{display:flex;align-items:center;gap:.5rem;margin-bottom:1.4rem;}
+.stars{color:var(--tc);font-size:.85rem;}
+.rating-txt{font-size:.72rem;color:var(--mu);}
+.pd-price{
+  font-size:1.7rem;font-weight:600;color:var(--tc);margin-bottom:1.8rem;
+}
+.pd-price .orig{
+  font-size:1rem;color:var(--mu);text-decoration:line-through;
+  font-weight:400;margin-left:.5rem;
+}
+.sz-label{
+  font-size:.68rem;letter-spacing:.15em;text-transform:uppercase;
+  color:var(--esp);font-weight:600;margin-bottom:.7rem;
+  display:flex;justify-content:space-between;
+}
+.sz-label span{color:var(--tc);font-weight:400;cursor:none;font-size:.66rem;letter-spacing:.05em;text-transform:none;}
+.sz-opts{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1.5rem;}
+.sz-btn{
+  padding:.5rem 1rem;border:1.5px solid var(--tp);
+  background:transparent;cursor:none;font-size:.78rem;
+  color:var(--esp);font-weight:500;transition:all .25s;
+}
+.sz-btn.active,.sz-btn:hover{border-color:var(--esp);background:var(--esp);color:var(--cr);}
+.sz-btn.sold{opacity:.3;text-decoration:line-through;pointer-events:none;}
+.col-label{
+  font-size:.68rem;letter-spacing:.15em;text-transform:uppercase;
+  color:var(--esp);font-weight:600;margin-bottom:.7rem;
+}
+.pd-actions{
+  display:grid;grid-template-columns:1fr auto;gap:.7rem;margin:1.5rem 0 2rem;
+}
+.pd-atc{
+  padding:1.1rem;background:var(--esp);color:var(--cr);
+  border:none;cursor:none;font-size:.8rem;letter-spacing:.14em;
+  text-transform:uppercase;font-weight:500;transition:background .3s;
+}
+.pd-atc:hover{background:var(--tc);}
+.pd-wish-lg{
+  padding:1.1rem 1.2rem;border:1.5px solid var(--tp);
+  background:transparent;cursor:none;font-size:1.05rem;transition:all .3s;
+}
+.pd-wish-lg:hover{border-color:var(--tc);color:var(--tc);}
+.pd-shipping{
+  font-size:.75rem;color:var(--mu);margin-bottom:1.5rem;line-height:1.6;
+}
+.pd-shipping span{color:var(--tc);}
+/* Artisan block */
+.artisan-block{
+  background:var(--ltp);padding:1.5rem;margin-bottom:1.5rem;
+  display:flex;gap:1.2rem;align-items:flex-start;
+}
+.artisan-block .port{
+  width:56px;height:56px;border-radius:50%;flex-shrink:0;
+  background:linear-gradient(135deg,var(--tp),var(--tc));
+}
+.artisan-block .eye{
+  font-size:.58rem;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--tc);margin-bottom:.3rem;
+}
+.artisan-block .nm{
+  font-family:'Playfair Display',serif;
+  font-size:1rem;color:var(--esp);margin-bottom:.15rem;
+}
+.artisan-block .cr{font-size:.72rem;color:var(--mu);margin-bottom:.4rem;}
+.artisan-block .qt{
+  font-family:'Cormorant Garamond',serif;
+  font-style:italic;font-size:.95rem;color:var(--mu);
+}
+/* Accordion */
+.acc-item{border-top:1px solid var(--tp);}
+.acc-trigger{
+  width:100%;display:flex;justify-content:space-between;
+  align-items:center;padding:.9rem 0;
+  background:transparent;border:none;cursor:none;
+  font-size:.76rem;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--esp);font-weight:600;
+}
+.acc-arrow{transition:transform .3s;font-size:1rem;}
+.acc-item.open .acc-arrow{transform:rotate(45deg);}
+.acc-content{
+  font-size:.82rem;color:var(--mu);line-height:1.75;
+  padding-bottom:1rem;display:none;
+}
+.acc-item.open .acc-content{display:block;}
+/* pair section */
+.pair-section{padding:4rem 5%;background:var(--ltp);}
+
+/* ============================================================
+   CART PAGE
+   ============================================================ */
+.cart-wrap{
+  display:grid;grid-template-columns:1fr 360px;
+  gap:3rem;padding:3rem 5%;max-width:1200px;margin:0 auto;
+}
+.cart-page-title{
+  font-family:'Playfair Display',serif;
+  font-size:2rem;color:var(--esp);margin-bottom:2rem;
+  padding:2rem 5% 0;max-width:1200px;margin-left:auto;margin-right:auto;
+}
+.cart-item{
+  display:grid;grid-template-columns:90px 1fr auto;
+  gap:1.2rem;align-items:center;
+  padding:1.4rem 0;border-bottom:1px solid var(--tp);
+}
+.cart-item-img{
+  aspect-ratio:4/5;background:linear-gradient(135deg,var(--ltp),var(--tc));
+}
+.cart-item-name{
+  font-family:'Playfair Display',serif;
+  font-size:.95rem;color:var(--esp);margin-bottom:.25rem;
+}
+.cart-item-meta{font-size:.73rem;color:var(--mu);margin-bottom:.7rem;}
+.qty-ctrl{display:inline-flex;border:1.5px solid var(--tp);}
+.qty-btn{
+  width:30px;height:30px;background:none;border:none;
+  cursor:none;font-size:1rem;color:var(--esp);
+  display:flex;align-items:center;justify-content:center;
+  transition:background .2s;
+}
+.qty-btn:hover{background:var(--tp);}
+.qty-n{
+  width:30px;text-align:center;font-size:.85rem;color:var(--esp);
+  display:flex;align-items:center;justify-content:center;
+}
+.cart-item-price{text-align:right;}
+.cart-item-price .prc{font-size:.92rem;font-weight:600;color:var(--esp);display:block;margin-bottom:.4rem;}
+.remove-link{
+  font-size:.66rem;color:var(--mu);background:none;border:none;
+  cursor:none;text-decoration:underline;transition:color .3s;
+}
+.remove-link:hover{color:var(--tc);}
+.order-summary{
+  background:var(--ltp);padding:2rem;position:sticky;top:90px;
+}
+.order-summary h3{
+  font-family:'Playfair Display',serif;
+  font-size:1.2rem;color:var(--esp);
+  margin-bottom:1.4rem;padding-bottom:1rem;
+  border-bottom:1px solid var(--tp);
+}
+.sum-row{
+  display:flex;justify-content:space-between;
+  font-size:.82rem;margin-bottom:.7rem;
+}
+.sum-row span:first-child{color:var(--mu);}
+.sum-row span:last-child{color:var(--esp);font-weight:500;}
+.sum-row.total{
+  border-top:1px solid var(--tp);
+  padding-top:.9rem;margin-top:.5rem;
+  font-size:1rem;font-weight:600;
+}
+.sum-row.total span:last-child{
+  font-family:'Playfair Display',serif;font-size:1.2rem;
+}
+.promo-wrap{display:flex;margin-top:1rem;}
+.promo-wrap input{
+  flex:1;padding:.7rem 1rem;
+  border:1.5px solid var(--tp);background:var(--cr);
+  font-size:.78rem;outline:none;color:var(--esp);
+}
+.promo-wrap button{
+  padding:.7rem 1rem;background:var(--tp);
+  border:none;cursor:none;font-size:.7rem;
+  letter-spacing:.1em;text-transform:uppercase;color:var(--esp);
+  transition:all .3s;
+}
+.promo-wrap button:hover{background:var(--tc);color:var(--cr);}
+.checkout-btn{
+  width:100%;margin-top:1.4rem;padding:1.1rem;
+  background:var(--esp);color:var(--cr);border:none;cursor:none;
+  font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;
+  font-weight:500;transition:background .3s;
+}
+.checkout-btn:hover{background:var(--tc);}
+.secure-note{
+  text-align:center;margin-top:.8rem;
+  font-size:.7rem;color:var(--mu);
+}
+
+/* ============================================================
+   ABOUT PAGE
+   ============================================================ */
+.about-hero{
+  background:var(--esp);padding:6rem 5%;
+  text-align:center;
+}
+.about-hero h1{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(2.5rem,5vw,4.5rem);
+  color:var(--cr);line-height:1.05;margin-bottom:1rem;
+}
+.about-hero h1 em{font-style:italic;color:var(--tc);}
+.about-hero .sec-sub{color:var(--tp);}
+.about-story{
+  display:grid;grid-template-columns:3fr 2fr;
+  gap:5rem;align-items:center;padding:5rem 5%;
+  max-width:1200px;margin:0 auto;
+}
+.about-story p{
+  font-size:.88rem;color:var(--mu);line-height:1.9;margin-bottom:1rem;
+}
+.about-founder-img{
+  aspect-ratio:3/4;
+  background:linear-gradient(135deg,var(--tp),var(--tc));
+  position:relative;
+}
+.about-founder-img::after{
+  content:attr(data-name);
+  position:absolute;bottom:1.2rem;left:1.2rem;
+  font-family:'Playfair Display',serif;
+  font-style:italic;color:var(--cr);font-size:1rem;
+}
+.promise-section{background:var(--ltp);padding:5rem 5%;}
+.promise-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:2rem;margin-top:2.5rem;
+}
+.promise-card{
+  padding:2rem;background:var(--cr);
+  box-shadow:0 4px 20px rgba(61,26,10,.06);
+}
+.promise-icon{
+  font-size:1.6rem;margin-bottom:1rem;
+}
+.promise-title{
+  font-family:'Playfair Display',serif;
+  font-size:1.1rem;color:var(--esp);margin-bottom:.6rem;
+}
+.promise-text{font-size:.82rem;color:var(--mu);line-height:1.7;}
+.stats-strip{
+  background:var(--esp);padding:4rem 5%;
+}
+.stats-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:2rem;text-align:center;max-width:800px;margin:0 auto;
+}
+.stat-num{
+  font-family:'Playfair Display',serif;
+  font-size:3rem;color:var(--cr);font-weight:700;
+  margin-bottom:.4rem;
+}
+.stat-label{
+  font-size:.72rem;letter-spacing:.15em;text-transform:uppercase;
+  color:var(--tp);
+}
+
+/* ============================================================
+   CONTACT PAGE
+   ============================================================ */
+.contact-grid{
+  display:grid;grid-template-columns:1fr 1fr;
+  min-height:80vh;
+}
+.contact-left{
+  background:var(--esp);padding:6rem 5%;
+  display:flex;flex-direction:column;justify-content:center;
+}
+.contact-left h1{
+  font-family:'Playfair Display',serif;
+  font-size:2.5rem;color:var(--cr);margin-bottom:1.2rem;line-height:1.1;
+}
+.contact-left h1 em{font-style:italic;color:var(--tc);}
+.contact-left > p{font-size:.85rem;color:var(--tp);line-height:1.8;margin-bottom:2.5rem;}
+.contact-info{display:flex;flex-direction:column;gap:1.4rem;margin-bottom:2rem;}
+.ci-item{display:flex;gap:1rem;align-items:flex-start;}
+.ci-icon{
+  width:36px;height:36px;
+  border:1px solid rgba(232,221,212,.2);
+  display:flex;align-items:center;justify-content:center;
+  color:var(--tc);flex-shrink:0;
+}
+.ci-text p{
+  font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--mu);margin-bottom:.15rem;
+}
+.ci-text span{font-size:.84rem;color:var(--tp);}
+.wa-link{
+  display:inline-flex;align-items:center;gap:.7rem;
+  background:#25D366;color:#fff;padding:.8rem 1.6rem;
+  font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;
+  font-weight:500;margin-top:.5rem;transition:background .3s;
+}
+.wa-link:hover{background:#1ebe5a;}
+.contact-right{
+  padding:6rem 5%;display:flex;flex-direction:column;justify-content:center;
+}
+.contact-right h2{
+  font-family:'Playfair Display',serif;
+  font-size:1.6rem;color:var(--esp);margin-bottom:1.8rem;
+}
+.f-grp{margin-bottom:1.1rem;}
+.f-lbl{
+  display:block;font-size:.67rem;letter-spacing:.15em;
+  text-transform:uppercase;color:var(--esp);font-weight:600;margin-bottom:.45rem;
+}
+.f-inp,.f-ta{
+  width:100%;padding:.9rem 1rem;
+  border:1.5px solid var(--tp);background:var(--cr);
+  font-size:.85rem;color:var(--esp);outline:none;
+  transition:border-color .3s;resize:none;
+}
+.f-inp:focus,.f-ta:focus{border-color:var(--tc);}
+.f-inp::placeholder,.f-ta::placeholder{color:var(--mu);}
+.f-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem;}
+.f-submit{
+  width:100%;margin-top:.8rem;
+  padding:1rem;background:var(--esp);color:var(--cr);
+  border:none;cursor:none;font-size:.8rem;letter-spacing:.14em;
+  text-transform:uppercase;font-weight:500;transition:background .3s;
+  display:flex;align-items:center;justify-content:center;gap:.6rem;
+}
+.f-submit:hover{background:var(--tc);}
+
+/* ============================================================
+   POLICY PAGES
+   ============================================================ */
+.policy-wrap{
+  max-width:800px;margin:0 auto;
+  padding:5rem 5%;
+}
+.policy-wrap h1{
+  font-family:'Playfair Display',serif;
+  font-size:2.2rem;color:var(--esp);margin-bottom:.5rem;
+}
+.policy-wrap .policy-date{
+  font-size:.75rem;color:var(--mu);margin-bottom:3rem;
+}
+.policy-wrap h2{
+  font-family:'Playfair Display',serif;
+  font-size:1.3rem;color:var(--esp);
+  margin:2rem 0 .7rem;
+}
+.policy-wrap p{
+  font-size:.85rem;color:var(--mu);line-height:1.9;margin-bottom:.8rem;
+}
+.policy-wrap ul li{
+  font-size:.85rem;color:var(--mu);line-height:1.8;
+  padding-left:1rem;position:relative;margin-bottom:.4rem;
+}
+.policy-wrap ul li::before{
+  content:'·';position:absolute;left:0;color:var(--tc);
+}
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media(max-width:1024px){
+  .p-grid{grid-template-columns:repeat(3,1fr);}
+  .footer-top{grid-template-columns:1fr 1fr;}
+  .shop-layout{grid-template-columns:1fr;}
+  .filters{display:none;}
+}
+@media(max-width:768px){
+  .hero{grid-template-columns:1fr;}
+  .hero-right{display:none;}
+  .story-grid{grid-template-columns:1fr;}
+  .coll-grid{grid-template-columns:1fr;}
+  .coll-card:nth-child(2),.coll-card:nth-child(3){margin-top:0;}
+  .artisan-grid{grid-template-columns:1fr;}
+  .ig-grid{grid-template-columns:repeat(3,1fr);}
+  .p-grid{grid-template-columns:repeat(2,1fr);}
+  .cart-wrap{grid-template-columns:1fr;}
+  .pd-grid{grid-template-columns:1fr;}
+  .about-story{grid-template-columns:1fr;}
+  .contact-grid{grid-template-columns:1fr;}
+  .promise-grid{grid-template-columns:1fr;}
+  .stats-grid{grid-template-columns:1fr;}
+  .nav-links{display:none;}
+  .hamburger{display:flex;}
+  .footer-top{grid-template-columns:1fr;}
+}
+@media(max-width:480px){
+  .p-grid{grid-template-columns:1fr 1fr;}
+  .section{padding:60px 4%;}
+}
+
+/* ============================================================
+   AUTH MODAL
+   ============================================================ */
+#auth-overlay{
+  position:fixed;inset:0;
+  background:rgba(28,20,18,.72);
+  z-index:10000;
+  display:flex;align-items:center;justify-content:center;
+  opacity:0;pointer-events:none;
+  transition:opacity .35s ease;
+  backdrop-filter:blur(6px);
+  visibility:hidden;
+}
+#auth-overlay.open{opacity:1;pointer-events:all;visibility:visible;}
+.auth-box{
+  background:var(--cr);
+  width:100%;max-width:440px;
+  padding:3rem 2.8rem;
+  position:relative;
+  transform:translateY(24px);
+  transition:transform .35s ease;
+  box-shadow:0 24px 80px rgba(28,20,18,.28);
+}
+#auth-overlay.open .auth-box{transform:translateY(0);}
+.auth-close{
+  position:absolute;top:.8rem;right:1rem;
+  background:none;border:none;cursor:none;
+  font-size:1.4rem;color:var(--mu);
+  transition:color .2s;
+  z-index:10;
+  width:40px;height:40px;
+  display:flex;align-items:center;justify-content:center;
+}
+.auth-close:hover{color:var(--esp);background:rgba(61,26,10,.06);}
+.auth-brand{
+  font-family:'Playfair Display',serif;
+  font-size:1.1rem;color:var(--tc);
+  letter-spacing:.1em;text-transform:uppercase;
+  margin-bottom:.3rem;
+}
+.auth-title{
+  font-family:'Playfair Display',serif;
+  font-size:1.9rem;color:var(--esp);
+  margin-bottom:.3rem;line-height:1.1;
+}
+.auth-sub{
+  font-family:'Cormorant Garamond',serif;
+  font-style:italic;font-size:.98rem;
+  color:var(--mu);margin-bottom:2rem;
+}
+.auth-tabs{
+  display:flex;border-bottom:1px solid var(--tp);
+  margin-bottom:1.8rem;
+}
+.auth-tab{
+  flex:1;padding:.7rem 0;
+  background:none;border:none;cursor:none;
+  font-size:.72rem;letter-spacing:.14em;
+  text-transform:uppercase;font-weight:600;
+  color:var(--mu);position:relative;
+  transition:color .25s;
+}
+.auth-tab.active{color:var(--esp);}
+.auth-tab.active::after{
+  content:'';position:absolute;
+  bottom:-1px;left:0;right:0;
+  height:2px;background:var(--tc);
+}
+.auth-field{margin-bottom:1.1rem;}
+.auth-field label{
+  display:block;font-size:.65rem;
+  letter-spacing:.16em;text-transform:uppercase;
+  color:var(--mu);margin-bottom:.4rem;font-weight:600;
+}
+.auth-field input{
+  width:100%;padding:.85rem 1rem;
+  border:1.5px solid var(--tp);
+  background:var(--cr);color:var(--esp);
+  font-size:.88rem;outline:none;
+  transition:border-color .25s;
+  font-family:'DM Sans',sans-serif;
+}
+.auth-field input:focus{border-color:var(--tc);}
+.auth-field input::placeholder{color:var(--mu);opacity:.6;}
+.auth-err{
+  font-size:.75rem;color:#c0392b;
+  margin-bottom:.9rem;display:none;
+  padding:.5rem .8rem;background:#fdf2f2;
+  border-left:3px solid #c0392b;
+}
+.auth-err.show{display:block;}
+.auth-success{
+  font-size:.75rem;color:var(--tc);
+  margin-bottom:.9rem;display:none;
+  padding:.5rem .8rem;background:#fdf6ee;
+  border-left:3px solid var(--tc);
+}
+.auth-success.show{display:block;}
+.auth-submit{
+  width:100%;padding:1rem;
+  background:var(--esp);color:var(--cr);
+  border:none;cursor:none;
+  font-size:.75rem;letter-spacing:.16em;
+  text-transform:uppercase;font-weight:600;
+  transition:background .3s;margin-top:.4rem;
+  position:relative;overflow:hidden;
+}
+.auth-submit:hover{background:var(--tc);}
+.auth-submit:disabled{opacity:.6;pointer-events:none;}
+.auth-footer-txt{
+  text-align:center;margin-top:1.2rem;
+  font-size:.75rem;color:var(--mu);
+}
+.auth-footer-txt span{
+  color:var(--tc);cursor:pointer;
+  border-bottom:1px solid var(--tc);
+}
+
+/* Navbar user state */
+#nav-user-name{
+  font-size:.72rem;letter-spacing:.1em;
+  color:var(--cr);font-weight:600;
+  text-transform:uppercase;
+  transition:color .3s;
+}
+#nav.scrolled #nav-user-name{color:var(--esp);}
+#nav-logout{
+  background:none;border:none;cursor:none;
+  font-size:.65rem;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--mu);
+  transition:color .25s;padding-left:.5rem;
+}
+#nav-logout:hover{color:var(--tc);}
+
+@media(max-width:480px){
+  .auth-box{padding:2.2rem 1.6rem;}
+}
+</style>
+</head>
+<body>
+
+<!-- CURSOR -->
+<div class="cur" id="cur"></div>
+<div class="cur-ring" id="cur-ring"></div>
+
+<!-- TOAST -->
+<div id="toast">✓ Added to cart</div>
+
+<!-- WHATSAPP -->
+<a href="https://wa.me/916201303013" class="wa-btn" id="wa-btn" target="_blank" title="Chat with us">💬</a>
+
+<!-- NAVBAR -->
+<nav id="nav">
+  <a href="#" onclick="go('home')" class="nav-logo">
+    <span class="nav-logo-text">parc<span>hh</span>ai</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#" onclick="go('home')">Home</a></li>
+    <li><a href="#" onclick="go('shop')">Shop</a></li>
+    <li><a href="#" onclick="go('about')">Our Story</a></li>
+    <li><a href="#" onclick="go('about')">Artisans</a></li>
+    <li><a href="#" onclick="go('contact')">Contact</a></li>
+  </ul>
+  <div class="nav-icons">
+    <button class="nav-icon" onclick="go('shop')">&#x1F50D;</button>
+    <button class="nav-icon" onclick="toggleWishNav()">&#x2661;</button>
+    <button class="nav-icon" style="position:relative" onclick="go('cart')">
+      &#x1F6CD;
+      <span class="badge" id="cart-badge">0</span>
+    </button>
+    <!-- Auth: shown when logged out -->
+    <button class="nav-icon" id="nav-login-btn" onclick="openAuth('login')" title="Sign In" style="font-size:.85rem;letter-spacing:.1em;text-transform:uppercase;">&#x1F464;</button>
+    <!-- User info: shown when logged in -->
+    <span id="nav-user-name" style="display:none;"></span>
+    <button id="nav-logout" style="display:none;" onclick="logoutUser()">Sign Out</button>
+    <button class="hamburger" id="hamburger" onclick="openMenu()">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- MOBILE MENU -->
+<div id="mobile-menu">
+  <button id="menu-close" onclick="closeMenu()">✕</button>
+  <a href="#" onclick="go('home');closeMenu()">Home</a>
+  <a href="#" onclick="go('shop');closeMenu()">Shop</a>
+  <a href="#" onclick="go('about');closeMenu()">Our Story</a>
+  <a href="#" onclick="go('about');closeMenu()">Artisans</a>
+  <a href="#" onclick="go('contact');closeMenu()">Contact</a>
+</div>
+
+<!-- AUTH MODAL -->
+<div id="auth-overlay" onclick="handleOverlayClick(event)">
+  <div class="auth-box">
+    <button class="auth-close" onclick="closeAuth()">&#x2715;</button>
+    <div class="auth-brand">Parchhai</div>
+    <h2 class="auth-title" id="auth-title">Welcome back</h2>
+    <p class="auth-sub" id="auth-sub">Sign in to your account</p>
+    <div class="auth-tabs">
+      <button class="auth-tab active" id="tab-login" onclick="switchTab('login')">Sign In</button>
+      <button class="auth-tab" id="tab-register" onclick="switchTab('register')">Create Account</button>
+    </div>
+    <div class="auth-err" id="auth-err"></div>
+    <div class="auth-success" id="auth-success"></div>
+    <div id="form-login">
+      <div class="auth-field">
+        <label>Email</label>
+        <input type="email" id="login-email" placeholder="you@email.com" onkeydown="if(event.key==='Enter')submitLogin()"/>
+      </div>
+      <div class="auth-field">
+        <label>Password</label>
+        <input type="password" id="login-password" placeholder="..." onkeydown="if(event.key==='Enter')submitLogin()"/>
+      </div>
+      <button class="auth-submit" id="login-btn" onclick="submitLogin()">
+        <span id="login-btn-text">Sign In</span>
+      </button>
+      <p class="auth-footer-txt">New here? <span onclick="switchTab('register')">Create an account</span></p>
+    </div>
+    <div id="form-register" style="display:none;">
+      <div class="auth-field">
+        <label>Full Name</label>
+        <input type="text" id="reg-name" placeholder="Aarav Sharma" onkeydown="if(event.key==='Enter')submitRegister()"/>
+      </div>
+      <div class="auth-field">
+        <label>Email</label>
+        <input type="email" id="reg-email" placeholder="you@email.com" onkeydown="if(event.key==='Enter')submitRegister()"/>
+      </div>
+      <div class="auth-field">
+        <label>Password</label>
+        <input type="password" id="reg-password" placeholder="Min 6 characters" onkeydown="if(event.key==='Enter')submitRegister()"/>
+      </div>
+      <button class="auth-submit" id="register-btn" onclick="submitRegister()">
+        <span id="register-btn-text">Create Account</span>
+      </button>
+      <p class="auth-footer-txt">Already have an account? <span onclick="switchTab('login')">Sign in</span></p>
+    </div>
+  </div>
+</div>
+
+
+<!-- ========================================================== -->
+<!--  HOME PAGE                                                  -->
+<!-- ========================================================== -->
+<div class="page active" id="page-home">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-left">
+      <div class="sec-eye" style="color:var(--tp);">New Collection — SS 2025</div>
+      <h1 class="hero-title reveal">
+        Wear the<br>
+        <em>Shadow</em> of<br>India
+      </h1>
+      <p class="hero-sub reveal reveal-d1">
+        Every thread carries a story.<br>Every stitch holds a soul.<br>This is craft, worn close to skin.
+      </p>
+      <div class="hero-ctas reveal reveal-d2">
+        <button class="btn btn-primary" onclick="go('shop')">
+          <span>Explore Collection</span>
+          <span class="arr">→</span>
+        </button>
+        <button class="btn btn-outline" style="border-color:var(--tp);color:var(--tp);" onclick="go('about')">Our Story</button>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="hero-blob"></div>
+      <div class="hero-img-card">
+        <span>Handcrafted. Intentional. Yours.</span>
+      </div>
+      <div class="hero-accent">
+        <div class="lbl">Authenticity</div>
+        <div class="val">Handcrafted in India</div>
+      </div>
+    </div>
+    <div class="hero-scroll">
+      <div class="hero-scroll-line"></div>
+      <span>Scroll</span>
+    </div>
+  </section>
+
+  <!-- TICKER -->
+  <div class="ticker">
+    <div class="ticker-inner">
+      <span>Handcrafted</span><span class="dot"> ✦ </span>
+      <span>Artisan Made</span><span class="dot"> ✦ </span>
+      <span>Chic. Classic. Cultural.</span><span class="dot"> ✦ </span>
+      <span>Short Kurtis</span><span class="dot"> ✦ </span>
+      <span>Made in India</span><span class="dot"> ✦ </span>
+      <span>Slow Fashion</span><span class="dot"> ✦ </span>
+      <span>Block Print · Kantha · Chanderi</span><span class="dot"> ✦ </span>
+      <span>Handcrafted</span><span class="dot"> ✦ </span>
+      <span>Artisan Made</span><span class="dot"> ✦ </span>
+      <span>Chic. Classic. Cultural.</span><span class="dot"> ✦ </span>
+      <span>Short Kurtis</span><span class="dot"> ✦ </span>
+      <span>Made in India</span><span class="dot"> ✦ </span>
+      <span>Slow Fashion</span><span class="dot"> ✦ </span>
+      <span>Block Print · Kantha · Chanderi</span><span class="dot"> ✦ </span>
+    </div>
+  </div>
+
+  <!-- FEATURED PRODUCTS -->
+  <div class="section" style="padding-top:80px;">
+    <div style="text-align:center;margin-bottom:3rem;" class="reveal">
+      <div class="sec-eye" style="justify-content:center;">Our Offerings</div>
+      <h2 class="sec-title" style="text-align:center;">
+        Pieces Made with<br><em>Purpose</em>
+      </h2>
+      <p class="sec-sub" style="text-align:center;">Each piece is made by hand, made with intention.</p>
+    </div>
+    <div class="p-grid" id="featured-grid">
+      <!-- Populated by JS -->
+    </div>
+    <div style="text-align:center;margin-top:2.5rem;" class="reveal">
+      <button class="btn btn-outline" onclick="go('shop')">View All →</button>
+    </div>
+  </div>
+
+  <!-- BRAND STORY -->
+  <div class="section-full" style="background:var(--ltp);padding:80px 5%;">
+    <div class="story-grid" style="max-width:1200px;margin:0 auto;">
+      <div class="story-text reveal">
+        <div class="sec-eye">Our Philosophy</div>
+        <h2 class="sec-title">Born from the shadows<br>of <em>Indian craft</em></h2>
+        <div style="margin-top:2rem;">
+        <p>Parchhai was born from a deep reverence for India's textile heritage — the kind you find in the narrow lanes of Jaipur's block-print workshops, in the rhythmic clack of Chanderi looms at dawn, in the steady hands of a Kantha embroiderer who learned her craft from her grandmother.</p>
+          <p>We believe fashion can be slow, intentional, and culturally rich. Every short kurti we make is a conversation between the artisan who created it and the woman who will wear it — a quiet, powerful exchange across geography and tradition. We are not chasing trends. We are preserving something irreplaceable.</p>
+          <blockquote class="pull-quote">
+            "Parchhai is not just clothing — it is a shadow of the culture we carry within us, and choose to wear with pride."
+          </blockquote>
+        </div>
+      </div>
+      <div class="reveal reveal-d2">
+        <div class="story-img">
+          <div class="story-img-overlay"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- COLLECTIONS -->
+  <div class="section reveal">
+    <div style="display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:3rem;">
+      <div>
+        <div class="sec-eye">Curated Edits</div>
+        <h2 class="sec-title">Explore the<br><em>Collections</em></h2>
+      </div>
+      <a href="#" onclick="go('shop')" class="coll-link" style="font-size:.75rem;">All Collections →</a>
+    </div>
+    <div class="coll-grid">
+      <div class="coll-card reveal reveal-d1">
+        <div class="coll-visual"><div class="coll-visual-inner cv1"></div></div>
+        <span class="coll-label">New</span>
+        <div class="coll-info">
+          <div class="coll-name">Safar Series</div>
+          <span class="coll-tag">"For the woman always on the move."</span>
+          <a href="#" onclick="go('shop')" class="coll-link">Explore →</a>
+        </div>
+      </div>
+      <div class="coll-card reveal reveal-d2">
+        <div class="coll-visual"><div class="coll-visual-inner cv2"></div></div>
+        <span class="coll-label">Bestseller</span>
+        <div class="coll-info">
+          <div class="coll-name">Raat Rani</div>
+          <span class="coll-tag">"Dusk to dawn, effortlessly."</span>
+          <a href="#" onclick="go('shop')" class="coll-link">Explore →</a>
+        </div>
+      </div>
+      <div class="coll-card reveal reveal-d3">
+        <div class="coll-visual"><div class="coll-visual-inner cv3"></div></div>
+        <div class="coll-info">
+          <div class="coll-name">Dhoop Chhaon</div>
+          <span class="coll-tag">"Light and shadow, woven together."</span>
+          <a href="#" onclick="go('shop')" class="coll-link">Explore →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MEET THE MAKERS -->
+  <div class="section-full artisan-bg reveal">
+    <div class="section" style="padding-top:80px;padding-bottom:80px;">
+      <div style="text-align:center;margin-bottom:1rem;">
+        <div class="sec-eye" style="justify-content:center;">Craft Stories</div>
+        <h2 class="sec-title" style="text-align:center;">The Hands Behind<br><em>Every Stitch</em></h2>
+        <p class="sec-sub" style="text-align:center;">Our artisans are the soul of Parchhai — their craft is centuries old, their stories are timeless.</p>
+      </div>
+      <div class="artisan-grid">
+        <div class="artisan-card reveal reveal-d1">
+          <div class="artisan-portrait" style="background:linear-gradient(135deg,var(--tp),var(--tc));"></div>
+          <div class="artisan-name">Meera Devi</div>
+          <div class="artisan-craft">Block Print Master · Jaipur</div>
+          <p class="artisan-story">She has been stamping stories onto fabric for 32 years. Her hands know the weight of every block, the pressure needed for a perfect print — not too hard, not too soft. Just right.</p>
+          <div class="artisan-quote">"Each stamp she lays is a prayer — precise, purposeful, alive."</div>
+        </div>
+        <div class="artisan-card reveal reveal-d2">
+          <div class="artisan-portrait" style="background:linear-gradient(135deg,var(--esp),var(--tc));"></div>
+          <div class="artisan-name">Raju Bhai</div>
+          <div class="artisan-craft">Kantha Embroidery · West Bengal</div>
+          <p class="artisan-story">Born into a family of embroiderers, Raju inherited not just the skill but the patience. Every running stitch is deliberate — a line that tells a story only the wearer will know.</p>
+          <div class="artisan-quote">"In his hands, a needle becomes a pen writing history."</div>
+        </div>
+        <div class="artisan-card reveal reveal-d3">
+          <div class="artisan-portrait" style="background:linear-gradient(135deg,var(--mu),var(--esp));"></div>
+          <div class="artisan-name">Fatima Bi</div>
+          <div class="artisan-craft">Chanderi Weaver · Madhya Pradesh</div>
+          <p class="artisan-story">She has been weaving Chanderi silk for 40 years, her loom as familiar as breathing. The fabric she creates is so fine it folds into a pocket, yet so strong it outlasts decades.</p>
+          <div class="artisan-quote">"She says the loom breathes. We believe her."</div>
+        </div>
+      </div>
+      <div style="text-align:center;margin-top:2.5rem;">
+        <a href="#" onclick="go('about')" style="color:var(--tc);font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;border-bottom:1px solid var(--tc);padding-bottom:2px;">Read Full Stories →</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- EMAIL BANNER -->
+  <div class="email-banner reveal">
+    <div class="sec-eye" style="justify-content:center;color:var(--tp);">Newsletter</div>
+    <h2>Stay Woven In</h2>
+    <p class="sec-sub">New drops, artisan stories, and early access — curated for you.</p>
+    <div class="email-form">
+      <input type="email" placeholder="your@email.com"/>
+      <button>Subscribe</button>
+    </div>
+    <p class="email-fine">No spam, only stories.</p>
+  </div>
+
+  <!-- INSTAGRAM -->
+  <div class="ig-strip reveal">
+    <div style="text-align:center;margin-bottom:1rem;">
+      <h2 class="sec-title">Follow Our Journey<br><em>@parchhhai.in</em></h2>
+    </div>
+    <div class="ig-grid">
+      <a href="https://www.instagram.com/parchhhai.in" class="ig-tile" target="_blank" rel="noopener">
+        <div class="ig-tile-inner ig1"></div>
+        <div class="ig-overlay">📸</div>
+      </a>
+      <a href="https://www.instagram.com/parchhhai.in" class="ig-tile" target="_blank" rel="noopener">
+        <div class="ig-tile-inner ig2"></div>
+        <div class="ig-overlay">📸</div>
+      </a>
+      <a href="https://www.instagram.com/parchhhai.in" class="ig-tile" target="_blank" rel="noopener">
+        <div class="ig-tile-inner ig3"></div>
+        <div class="ig-overlay">📸</div>
+      </a>
+      <a href="https://www.instagram.com/parchhhai.in" class="ig-tile" target="_blank" rel="noopener">
+        <div class="ig-tile-inner ig4"></div>
+        <div class="ig-overlay">📸</div>
+      </a>
+      <a href="https://www.instagram.com/parchhhai.in" class="ig-tile" target="_blank" rel="noopener">
+        <div class="ig-tile-inner ig5"></div>
+        <div class="ig-overlay">📸</div>
+      </a>
+      <a href="https://www.instagram.com/parchhhai.in" class="ig-tile" target="_blank" rel="noopener">
+        <div class="ig-tile-inner ig6"></div>
+        <div class="ig-overlay">📸</div>
+      </a>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-top">
+      <div>
+        <div class="footer-brand-name">parc<span>hh</span>ai</div>
+        <p class="footer-tagline">"Where every shadow tells a story."</p>
+        <div class="footer-socials">
+          <a href="https://www.instagram.com/parchhhai.in" class="fsocial" target="_blank">📸</a>
+          <a href="https://wa.me/916201303013" class="fsocial" target="_blank">💬</a>
+          <a href="#" class="fsocial">📌</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="#" onclick="go('home')">Home</a></li>
+          <li><a href="#" onclick="go('shop')">Shop</a></li>
+          <li><a href="#" onclick="go('about')">Our Story</a></li>
+          <li><a href="#" onclick="go('about')">Artisans</a></li>
+          <li><a href="#" onclick="go('contact')">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Policies</h4>
+        <ul>
+          <li><a href="#" onclick="go('returns')">Returns & Exchanges</a></li>
+          <li><a href="#" onclick="go('shipping')">Shipping Info</a></li>
+          <li><a href="#" onclick="go('privacy')">Privacy Policy</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Stay in Touch</h4>
+        <p style="font-size:.78rem;color:var(--tp);margin-bottom:.8rem;">New drops and craft stories, weekly.</p>
+        <div class="footer-email">
+          <input type="email" placeholder="your@email.com"/>
+          <button>→</button>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 Parchhai. All rights reserved. Made with ♥ in India.</p>
+      <div style="display:flex;gap:1.5rem;">
+        <a href="#" onclick="go('returns')">Returns</a>
+        <a href="#" onclick="go('shipping')">Shipping</a>
+        <a href="#" onclick="go('privacy')">Privacy</a>
+      </div>
+    </div>
+  </footer>
+</div>
+
+
+<!-- ========================================================== -->
+<!--  SHOP PAGE                                                  -->
+<!-- ========================================================== -->
+<div class="page" id="page-shop">
+  <div class="shop-header">
+    <div class="sec-eye" style="justify-content:center;">All Products</div>
+    <h1 class="sec-title">The Collection</h1>
+    <p class="sec-sub">Each piece is a conversation between craft and culture.</p>
+  </div>
+
+  <div class="shop-layout">
+    <!-- FILTERS -->
+    <aside class="filters">
+      <div class="filter-grp">
+        <div class="filter-grp-title">Category</div>
+        <label class="filter-opt"><input type="checkbox" checked onchange="filterProducts()"/> All Kurtis</label>
+        <label class="filter-opt"><input type="checkbox" onchange="filterProducts()"/> Festive</label>
+        <label class="filter-opt"><input type="checkbox" onchange="filterProducts()"/> Everyday</label>
+        <label class="filter-opt"><input type="checkbox" onchange="filterProducts()"/> Limited Edition</label>
+      </div>
+      <div class="filter-grp">
+        <div class="filter-grp-title">Fabric</div>
+        <label class="filter-opt"><input type="checkbox" onchange="filterProducts()"/> Cotton</label>
+        <label class="filter-opt"><input type="checkbox" onchange="filterProducts()"/> Chanderi</label>
+        <label class="filter-opt"><input type="checkbox" onchange="filterProducts()"/> Rayon</label>
+        <label class="filter-opt"><input type="checkbox" onchange="filterProducts()"/> Handloom</label>
+      </div>
+      <div class="filter-grp">
+        <div class="filter-grp-title">Price</div>
+        <label class="filter-opt"><input type="checkbox" onchange="filterProducts()"/> Under ₹500</label>
+        <label class="filter-opt"><input type="checkbox" onchange="filterProducts()"/> ₹500–₹999</label>
+        <label class="filter-opt"><input type="checkbox" onchange="filterProducts()"/> ₹1000+</label>
+      </div>
+      <div class="filter-grp">
+        <div class="filter-grp-title">Color</div>
+        <div class="color-sw">
+          <div class="sw active" style="background:#C8541A" title="Terracotta"></div>
+          <div class="sw" style="background:#3D1A0A" title="Espresso"></div>
+          <div class="sw" style="background:#E8DDD4" title="Taupe"></div>
+          <div class="sw" style="background:#9A7B6B" title="Clay"></div>
+          <div class="sw" style="background:#B8956A" title="Gold"></div>
+          <div class="sw" style="background:#FDF6EE" title="Cream" onclick=""></div>
+        </div>
+      </div>
+      <div class="filter-grp">
+        <div class="filter-grp-title">Price Range</div>
+        <div class="range-wrap">
+          <input type="range" class="range-slider" min="299" max="1500" value="999" oninput="document.getElementById('price-val').textContent='Up to ₹'+this.value"/>
+          <div class="range-labels"><span>₹299</span><span id="price-val">Up to ₹999</span></div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- PRODUCTS -->
+    <div>
+      <div class="sort-bar">
+        <span class="result-count" id="shop-count">Loading products...</span>
+        <select class="sort-select" onchange="sortProducts(this.value)">
+          <option value="featured">Sort: Featured</option>
+          <option value="price-asc">Price: Low to High</option>
+          <option value="price-desc">Price: High to Low</option>
+          <option value="newest">Newest First</option>
+        </select>
+      </div>
+      <div class="p-grid" id="shop-grid" style="grid-template-columns:repeat(3,1fr);">
+        <!-- populated by JS -->
+      </div>
+      <div id="shop-error">
+        <p>"Our artisans are resting. Please try again shortly."</p>
+        <button class="btn btn-outline" onclick="loadShopProducts()">Retry</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER (shop) -->
+  <footer>
+    <div class="footer-bottom" style="border-top:1px solid rgba(232,221,212,.1);padding:1.5rem 5%;">
+      <p>© 2025 Parchhai. All rights reserved. Made with ♥ in India.</p>
+    </div>
+  </footer>
+</div>
+
+
+<!-- ========================================================== -->
+<!--  PRODUCT DETAIL PAGE                                        -->
+<!-- ========================================================== -->
+<div class="page" id="page-product">
+  <div class="pd-grid">
+    <!-- GALLERY -->
+    <div class="pd-gallery">
+      <div class="gallery-thumbs">
+        <div class="g-thumb active"><div style="width:100%;height:100%;background:linear-gradient(160deg,var(--tp),var(--tc));"></div></div>
+        <div class="g-thumb"><div style="width:100%;height:100%;background:linear-gradient(160deg,var(--tc),var(--esp));"></div></div>
+        <div class="g-thumb"><div style="width:100%;height:100%;background:linear-gradient(160deg,var(--ltp),var(--mu));"></div></div>
+        <div class="g-thumb"><div style="width:100%;height:100%;background:linear-gradient(160deg,var(--esp),var(--tc));"></div></div>
+      </div>
+      <div class="g-main" id="g-main" onclick="toggleZoom(this)">
+        <div class="g-zoom-hint">🔍 Click to zoom</div>
+      </div>
+    </div>
+    <!-- DETAIL -->
+    <div class="pd-right">
+      <div class="pd-breadcrumb">
+        <a href="#" onclick="go('home')">Home</a> /
+        <a href="#" onclick="go('shop')">Shop</a> /
+        <span id="pd-name-bc">Safar Kurti</span>
+      </div>
+      <h1 class="pd-title" id="pd-title">Safar Kurti</h1>
+      <div class="pd-sub" id="pd-sub">Short Kurti · Cotton Blend · Block Print · Handcrafted</div>
+      <div class="pd-rating">
+        <span class="stars">★★★★★</span>
+        <span class="rating-txt">4.9 · 128 reviews</span>
+      </div>
+      <div class="pd-price">
+        <span id="pd-price">₹699</span>
+        <span class="orig" id="pd-orig">₹899</span>
+      </div>
+      <!-- Size -->
+      <div class="sz-label">Select Size <span onclick="showSizeGuide()">Size Guide →</span></div>
+      <div class="sz-opts">
+        <button class="sz-btn" onclick="selectSize(this)">XS</button>
+        <button class="sz-btn active" onclick="selectSize(this)">S</button>
+        <button class="sz-btn" onclick="selectSize(this)">M</button>
+        <button class="sz-btn" onclick="selectSize(this)">L</button>
+        <button class="sz-btn sold">XL</button>
+      </div>
+      <!-- Color -->
+      <div class="col-label" style="margin-bottom:.7rem;">Color — <span id="color-name">Terracotta</span></div>
+      <div class="color-sw" style="margin-bottom:1.5rem;">
+        <div class="sw active" style="background:#C8541A" onclick="setColor(this,'Terracotta')"></div>
+        <div class="sw" style="background:#3D1A0A" onclick="setColor(this,'Espresso')"></div>
+        <div class="sw" style="background:#9A7B6B" onclick="setColor(this,'Clay')"></div>
+      </div>
+      <!-- Actions -->
+      <div class="pd-actions">
+        <button class="pd-atc" onclick="addToCartFromPD()">Add to Cart</button>
+        <button class="pd-wish-lg" onclick="toggleWishPD(this)">♡</button>
+      </div>
+      <p class="pd-shipping">
+        <span>Free shipping</span> above ₹999 &nbsp;·&nbsp;
+        <span>7-day returns</span> · No questions asked
+      </p>
+      <!-- Artisan block -->
+      <div class="artisan-block">
+        <div class="port"></div>
+        <div>
+          <div class="eye">Made by</div>
+          <div class="nm">Meera Devi</div>
+          <div class="cr">Block Print Master · Jaipur, Rajasthan</div>
+          <div class="qt">"Each stamp she lays is a prayer — precise, purposeful, alive."</div>
+        </div>
+      </div>
+      <!-- Accordion -->
+      <div>
+        <div class="acc-item open">
+          <button class="acc-trigger" onclick="toggleAcc(this)">Product Details <span class="acc-arrow">+</span></button>
+          <div class="acc-content" id="pd-desc">A short kurti designed for the woman always on the move. Relaxed silhouette, hand block-printed hem with a subtle terracotta motif. Perfect for campus, café, or a quick festive visit.</div>
+        </div>
+        <div class="acc-item">
+          <button class="acc-trigger" onclick="toggleAcc(this)">Fabric & Care <span class="acc-arrow">+</span></button>
+          <div class="acc-content">85% Cotton · 15% Linen blend. Hand wash cold in mild detergent. Do not bleach. Iron on low heat on reverse. Natural dyes — slight variation between batches is the artisan's signature.</div>
+        </div>
+        <div class="acc-item">
+          <button class="acc-trigger" onclick="toggleAcc(this)">Shipping & Returns <span class="acc-arrow">+</span></button>
+          <div class="acc-content">Free shipping on orders above ₹999. Dispatched in 2–3 business days. Delivered in 5–7 days across India. 7-day return window — original tags must be intact. Exchange available on size.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PAIR WITH -->
+  <div class="pair-section">
+    <div class="sec-eye">Style It With</div>
+    <h2 class="sec-title">You Might Also <em>Love</em></h2>
+    <div class="p-grid" style="margin-top:2rem;">
+      <div class="p-card" onclick="go('product')">
+        <div class="p-img"><div class="p-img-inner" style="background:linear-gradient(135deg,var(--ltp),var(--mu));"></div>
+        <button class="p-wish" onclick="event.stopPropagation();toggleWish(this)">♡</button></div>
+        <div class="p-info"><div class="p-name">Palazzo Pants</div><div class="p-desc">Cotton · Cream</div><div class="p-price"><span class="p-price-main">₹549</span></div></div>
+      </div>
+      <div class="p-card" onclick="go('product')">
+        <div class="p-img"><div class="p-img-inner" style="background:linear-gradient(135deg,var(--tc),var(--esp));"></div>
+        <button class="p-wish" onclick="event.stopPropagation();toggleWish(this)">♡</button></div>
+        <div class="p-info"><div class="p-name">Block Print Dupatta</div><div class="p-desc">Chanderi · Terracotta</div><div class="p-price"><span class="p-price-main">₹349</span></div></div>
+      </div>
+      <div class="p-card" onclick="go('product')">
+        <div class="p-img"><div class="p-img-inner" style="background:linear-gradient(135deg,var(--tp),var(--gld));"></div>
+        <button class="p-wish" onclick="event.stopPropagation();toggleWish(this)">♡</button></div>
+        <div class="p-info"><div class="p-name">Jhumka Drops</div><div class="p-desc">Terracotta Ceramic</div><div class="p-price"><span class="p-price-main">₹199</span></div></div>
+      </div>
+      <div class="p-card" onclick="go('product')">
+        <div class="p-img"><div class="p-img-inner" style="background:linear-gradient(135deg,var(--mu),var(--shd));"></div>
+        <button class="p-wish" onclick="event.stopPropagation();toggleWish(this)">♡</button></div>
+        <div class="p-info"><div class="p-name">Kolhapuri Flats</div><div class="p-desc">Leather · Natural</div><div class="p-price"><span class="p-price-main">₹399</span></div></div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="footer-bottom" style="border-top:1px solid rgba(232,221,212,.1);padding:1.5rem 5%;">
+      <p>© 2025 Parchhai. All rights reserved.</p>
+    </div>
+  </footer>
+</div>
+
+
+<!-- ========================================================== -->
+<!--  CART PAGE                                                  -->
+<!-- ========================================================== -->
+<div class="page" id="page-cart">
+  <div class="cart-page-title">
+    Your Cart <span id="cart-title-count" style="font-family:'DM Sans';font-size:1rem;font-weight:400;color:var(--mu);"></span>
+  </div>
+  <div class="cart-wrap" id="cart-items-wrap">
+    <!-- populated by JS -->
+  </div>
+  <footer>
+    <div class="footer-bottom" style="border-top:1px solid rgba(232,221,212,.1);padding:1.5rem 5%;">
+      <p>© 2025 Parchhai.</p>
+    </div>
+  </footer>
+</div>
+
+
+<!-- ========================================================== -->
+<!--  ABOUT PAGE                                                 -->
+<!-- ========================================================== -->
+<div class="page" id="page-about">
+  <div class="about-hero reveal">
+    <div class="sec-eye" style="justify-content:center;color:var(--tp);">Our Story</div>
+    <h1>We are <em>Parchhai</em></h1>
+    <p class="sec-sub">Born from craft. Built for culture. Worn by the woman who carries her roots into the world.</p>
+  </div>
+
+  <div class="about-story">
+    <div class="reveal">
+      <div class="sec-eye">The Beginning</div>
+      <h2 class="sec-title">Born from a family's<br><em>reverence for craft</em></h2>
+      <div style="margin-top:1.5rem;">
+        <p>Parchhai did not begin in a boardroom. It began in the quiet memory of a family business — bolts of fabric stacked to the ceiling, the smell of raw cotton and marigold dye, grandmothers who knew every weave by touch. Growing up surrounded by that world, Jiya Agrawal always knew that Indian textiles carried something no algorithm could replicate: soul.</p>
+        <p>In her first year of college, Jiya was restless. She wanted to wear her heritage — but nothing on the market felt honest. So she began sourcing fabric directly from artisan clusters in Jaipur, Chanderi, and West Bengal, stitching short kurtis that were rooted yet relevant. What started as a personal obsession quickly became a quiet revolution among her peers.</p>
+        <p>She called her closest friend, Saanvi Kaul, and said: <em>"I think we have something real here."</em> Together, they launched Parchhai — a brand built not on trend cycles, but on the belief that Gen Z women deserve fashion that remembers where it came from.</p>
+        <p>Today, Parchhai works with over 50 artisans across India — block printers in Bagru, kantha embroiderers in West Bengal, Chanderi weavers in Madhya Pradesh — creating short kurtis for women who refuse to choose between culture and style.</p>
+        <blockquote class="pull-quote">
+          "Parchhai is not just clothing. It is a shadow of the culture we carry within us — worn with pride, passed forward with love."
+        </blockquote>
+      </div>
+    </div>
+    <div class="reveal reveal-d2">
+      <div class="about-founder-img" data-name="Jiya Agrawal, Founder"></div>
+      <p style="font-size:.75rem;color:var(--mu);margin-top:.8rem;text-align:center;">Jiya Agrawal · Founder, Parchhai · India</p>
+    </div>
+  </div>
+
+  <!-- CO-FOUNDERS SECTION -->
+  <div class="section reveal" style="padding-top:60px;padding-bottom:60px;">
+    <div style="text-align:center;margin-bottom:3rem;">
+      <div class="sec-eye" style="justify-content:center;">The People Behind the Brand</div>
+      <h2 class="sec-title" style="text-align:center;">The Women Who<br>Built <em>Parchhai</em></h2>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:3rem;max-width:900px;margin:0 auto;">
+      <div style="text-align:center;" class="reveal reveal-d1">
+        <div style="width:140px;height:140px;border-radius:50%;background:linear-gradient(135deg,var(--tc),var(--esp));margin:0 auto 1.2rem;"></div>
+        <div style="font-family:'Playfair Display',serif;font-size:1.2rem;color:var(--esp);margin-bottom:.2rem;">Jiya Agrawal</div>
+        <div style="font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;color:var(--tc);margin-bottom:.8rem;">Founder</div>
+        <p style="font-size:.82rem;color:var(--mu);line-height:1.8;">Jiya grew up in a family business steeped in fabric and craft. Driven by a deep reverence for Indian textile traditions, she channelled that inheritance into Parchhai — a brand that speaks to young women in the language of culture. She leads design, artisan partnerships, and the brand's creative vision.</p>
+      </div>
+      <div style="text-align:center;" class="reveal reveal-d2">
+        <div style="width:140px;height:140px;border-radius:50%;background:linear-gradient(135deg,var(--tp),var(--gld));margin:0 auto 1.2rem;"></div>
+        <div style="font-family:'Playfair Display',serif;font-size:1.2rem;color:var(--esp);margin-bottom:.2rem;">Saanvi Kaul</div>
+        <div style="font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;color:var(--tc);margin-bottom:.8rem;">Co-founder</div>
+        <p style="font-size:.82rem;color:var(--mu);line-height:1.8;">Saanvi joined Parchhai from its very first chapter — as a college friend who believed in the vision before it had a name. Her strength lies in community building, brand storytelling, and connecting Parchhai's aesthetic to the world of Gen Z women. She is the voice that gives the shadow its resonance.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="promise-section reveal">
+    <div class="section" style="padding-top:0;padding-bottom:0;">
+      <div class="sec-eye">Our Commitment</div>
+      <h2 class="sec-title">Our Promise to<br>the <em>Makers</em></h2>
+      <div class="promise-grid" style="margin-top:2.5rem;">
+        <div class="promise-card reveal reveal-d1">
+          <div class="promise-icon">⚖️</div>
+          <div class="promise-title">Fair Wages</div>
+          <p class="promise-text">Every artisan we work with earns above the industry standard. Craft should not come at the cost of the craftsperson's dignity.</p>
+        </div>
+        <div class="promise-card reveal reveal-d2">
+          <div class="promise-icon">🌱</div>
+          <div class="promise-title">Sustainable Practices</div>
+          <p class="promise-text">We use natural dyes, low-water processing, and minimal packaging. Every order is shipped in recycled materials.</p>
+        </div>
+        <div class="promise-card reveal reveal-d3">
+          <div class="promise-icon">🏺</div>
+          <div class="promise-title">Cultural Preservation</div>
+          <p class="promise-text">By buying Parchhai, you're keeping ancient Indian textile traditions alive — supporting craft clusters that have existed for centuries.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="stats-strip reveal">
+    <div class="stats-grid">
+      <div>
+        <div class="stat-num">50+</div>
+        <div class="stat-label">Artisans</div>
+      </div>
+      <div>
+        <div class="stat-num">100%</div>
+        <div class="stat-label">Handmade</div>
+      </div>
+      <div>
+        <div class="stat-num">200+</div>
+        <div class="stat-label">Happy Customers</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Meet the makers (about page) -->
+  <div class="section-full artisan-bg reveal">
+    <div class="section" style="padding-top:80px;padding-bottom:80px;">
+      <div class="sec-eye" style="justify-content:center;">Meet Them</div>
+      <h2 class="sec-title" style="text-align:center;">The Hands Behind<br><em>Every Thread</em></h2>
+      <div class="artisan-grid" style="margin-top:3rem;">
+        <div class="artisan-card"><div class="artisan-portrait" style="background:linear-gradient(135deg,var(--tp),var(--tc));"></div><div class="artisan-name">Meera Devi</div><div class="artisan-craft">Block Print · Jaipur</div><p class="artisan-story">32 years of block printing. She knows every chisel of every wooden block in her collection — 200 of them, each carved by her husband.</p><div class="artisan-quote">"Each stamp is a prayer."</div></div>
+        <div class="artisan-card"><div class="artisan-portrait" style="background:linear-gradient(135deg,var(--esp),var(--tc));"></div><div class="artisan-name">Raju Bhai</div><div class="artisan-craft">Kantha · West Bengal</div><p class="artisan-story">He learned kantha from his mother, who learned from hers. The pattern he embroiders on our Raat Rani kurtis is a family design — never seen anywhere else.</p><div class="artisan-quote">"A needle becomes a pen."</div></div>
+        <div class="artisan-card"><div class="artisan-portrait" style="background:linear-gradient(135deg,var(--mu),var(--esp));"></div><div class="artisan-name">Fatima Bi</div><div class="artisan-craft">Chanderi · Madhya Pradesh</div><p class="artisan-story">Her Chanderi sarees have won national awards. She said yes to us only after seeing that we genuinely cared. "You respect the fabric," she told us. We do.</p><div class="artisan-quote">"The loom breathes."</div></div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="footer-top" style="max-width:1200px;margin:0 auto;">
+      <div>
+        <div class="footer-brand-name">parc<span>hh</span>ai</div>
+        <p class="footer-tagline">"Where every shadow tells a story."</p>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="#" onclick="go('home')">Home</a></li>
+          <li><a href="#" onclick="go('shop')">Shop</a></li>
+          <li><a href="#" onclick="go('contact')">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 Parchhai. All rights reserved. Made with ♥ in India.</p>
+    </div>
+  </footer>
+</div>
+
+
+<!-- ========================================================== -->
+<!--  CONTACT PAGE                                               -->
+<!-- ========================================================== -->
+<div class="page" id="page-contact">
+  <div class="contact-grid">
+    <div class="contact-left reveal">
+      <div class="sec-eye" style="color:var(--tp);">Get in Touch</div>
+      <h1>Let's Start a<br><em>Conversation</em></h1>
+      <p>Have a question about sizing, an order, or want to collaborate? We're real people — and we'd love to hear from you.</p>
+      <div class="contact-info">
+        <div class="ci-item">
+          <div class="ci-icon">📍</div>
+          <div class="ci-text"><p>Location</p><span>Mumbai, Maharashtra, India</span></div>
+        </div>
+        <div class="ci-item">
+          <div class="ci-icon">📸</div>
+          <div class="ci-text"><p>Instagram</p><span>@parchhhai.in</span></div>
+        </div>
+        <div class="ci-item">
+          <div class="ci-icon">📞</div>
+          <div class="ci-text"><p>Phone</p><span>6201303013</span></div>
+        </div>
+        <div class="ci-item">
+          <div class="ci-icon">✉️</div>
+          <div class="ci-text"><p>Email</p><span><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="0c64696060634c7c6d7e6f64646d65226562">[email&#160;protected]</a></span></div>
+        </div>
+      </div>
+      <a href="https://wa.me/916201303013" class="wa-link" target="_blank">💬 WhatsApp Us</a>
+      <div class="footer-socials" style="margin-top:2rem;">
+        <a href="https://www.instagram.com/parchhhai.in" class="fsocial" target="_blank">📸</a>
+        <a href="https://wa.me/916201303013" class="fsocial" target="_blank">💬</a>
+        <a class="fsocial" href="#">📌</a>
+      </div>
+    </div>
+
+    <div class="contact-right reveal reveal-d2">
+      <h2>Send us a Message</h2>
+      <div class="f-row">
+        <div class="f-grp">
+          <label class="f-lbl">First Name</label>
+          <input type="text" class="f-inp" placeholder="Aarav"/>
+        </div>
+        <div class="f-grp">
+          <label class="f-lbl">Last Name</label>
+          <input type="text" class="f-inp" placeholder="Sharma"/>
+        </div>
+      </div>
+      <div class="f-grp">
+        <label class="f-lbl">Email</label>
+        <input type="email" class="f-inp" placeholder="you@email.com"/>
+      </div>
+      <div class="f-grp">
+        <label class="f-lbl">Subject</label>
+        <select class="f-inp" style="cursor:none;">
+          <option>Order Inquiry</option>
+          <option>Size Help</option>
+          <option>Collaboration</option>
+          <option>Feedback</option>
+          <option>Other</option>
+        </select>
+      </div>
+      <div class="f-grp">
+        <label class="f-lbl">Message</label>
+        <textarea class="f-ta" rows="5" placeholder="Tell us anything..."></textarea>
+      </div>
+      <button class="f-submit" id="contact-submit" onclick="submitContact(this)">
+        <span>Send Message →</span>
+      </button>
+    </div>
+  </div>
+  <footer>
+    <div class="footer-bottom" style="border-top:1px solid rgba(232,221,212,.1);padding:1.5rem 5%;">
+      <p>© 2025 Parchhai. All rights reserved.</p>
+    </div>
+  </footer>
+</div>
+
+
+<!-- ========================================================== -->
+<!--  POLICY PAGES                                               -->
+<!-- ========================================================== -->
+<div class="page" id="page-returns">
+  <div class="policy-wrap">
+    <div class="sec-eye">Policy</div>
+    <h1>Returns & Exchanges</h1>
+    <p class="policy-date">Last updated: January 2025</p>
+    <h2>7-Day Return Window</h2>
+    <p>We offer a 7-day hassle-free return window from the date of delivery. If you're not completely satisfied, we'll make it right.</p>
+    <h2>Conditions</h2>
+    <ul>
+      <li>Original tags must be intact and attached</li>
+      <li>Item must be unworn, unwashed, and in original condition</li>
+      <li>Items on sale or marked as Final Sale are not eligible for return</li>
+      <li>Custom or made-to-order pieces cannot be returned</li>
+    </ul>
+    <h2>Exchange Process</h2>
+    <p>To exchange for a different size or colour, simply WhatsApp us at +916201303013 or email <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="670f020b0b0827170615040f0f060e490e09">[email&#160;protected]</a> with your order number and the item you'd like instead. We'll arrange a pickup and dispatch the replacement within 3–5 business days.</p>
+    <h2>Refunds</h2>
+    <p>Approved refunds are processed to your original payment method within 5–7 business days of us receiving the returned item.</p>
+  </div>
+</div>
+
+<div class="page" id="page-shipping">
+  <div class="policy-wrap">
+    <div class="sec-eye">Policy</div>
+    <h1>Shipping Information</h1>
+    <p class="policy-date">Last updated: January 2025</p>
+    <h2>Processing Time</h2>
+    <p>All orders are processed within 2–3 business days. Since each piece is made by hand, some items may take slightly longer — we'll notify you if there's any delay.</p>
+    <h2>Delivery Times</h2>
+    <ul>
+      <li>Metro cities (Mumbai, Delhi, Bangalore): 3–5 business days</li>
+      <li>Tier-2 and Tier-3 cities: 5–7 business days</li>
+      <li>Remote areas: 7–10 business days</li>
+    </ul>
+    <h2>Shipping Charges</h2>
+    <p>Free shipping on orders above ₹999. A flat rate of ₹79 applies to orders below ₹999.</p>
+    <h2>Order Tracking</h2>
+    <p>You'll receive a tracking link via WhatsApp and email once your order is dispatched. You can also reach us at <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="a7cfc2cbcbc8e7d7c6d5c4cfcfc6ce89cec9">[email&#160;protected]</a> for updates.</p>
+  </div>
+</div>
+
+<div class="page" id="page-privacy">
+  <div class="policy-wrap">
+    <div class="sec-eye">Policy</div>
+    <h1>Privacy Policy</h1>
+    <p class="policy-date">Last updated: January 2025</p>
+    <h2>What We Collect</h2>
+    <p>When you place an order or contact us, we collect your name, email address, shipping address, and payment information (processed securely — we never store card details).</p>
+    <h2>How We Use It</h2>
+    <ul>
+      <li>To process and fulfill your orders</li>
+      <li>To send order confirmations and shipping updates</li>
+      <li>To respond to your queries</li>
+      <li>To send newsletters (only if you opt in)</li>
+    </ul>
+    <h2>Cookies</h2>
+    <p>We use minimal cookies to improve your browsing experience (e.g., remembering your cart). We do not sell your data to third parties.</p>
+    <h2>Your Rights</h2>
+    <p>You can request to view, update, or delete your personal data at any time by emailing <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="f69e939a9a99b6869784959e9e979fd89f98">[email&#160;protected]</a>. We'll respond within 7 days.</p>
+  </div>
+</div>
+
+
+<!-- ========================================================== -->
+<!--  JAVASCRIPT                                                 -->
+<!-- ========================================================== -->
+<script>
+'use strict';
+
+// ═══════════════════════════════════════════════════════════════
+//  CONFIG
+// ═══════════════════════════════════════════════════════════════
+const API_BASE = 'http://localhost:5000/api';
+
+// Real fashion images from Unsplash (free, no auth needed)
+const PRODUCT_IMAGES = [
+  'https://images.unsplash.com/photo-1610030469983-98e550d6193c?w=600&q=80',
+  'https://images.unsplash.com/photo-1583391733956-3750e0ff4e8b?w=600&q=80',
+  'https://images.unsplash.com/photo-1617627143750-d86bc21e42bb?w=600&q=80',
+  'https://images.unsplash.com/photo-1594938298603-c8148c4b4fb1?w=600&q=80',
+  'https://images.unsplash.com/photo-1614252369475-531eba835eb1?w=600&q=80',
+  'https://images.unsplash.com/photo-1605763240000-7e93b172d754?w=600&q=80',
+  'https://images.unsplash.com/photo-1622290291468-a28f7a7dc6a8?w=600&q=80',
+  'https://images.unsplash.com/photo-1551632436-cbf8dd35adfa?w=600&q=80',
+  'https://images.unsplash.com/photo-1568252542512-9fe8fe9c87bb?w=600&q=80',
+  'https://images.unsplash.com/photo-1542060748-10c28b62716f?w=600&q=80',
+  'https://images.unsplash.com/photo-1596783074918-c84cb06531ca?w=600&q=80',
+  'https://images.unsplash.com/photo-1585487000160-6ebcfceb0d03?w=600&q=80',
+];
+
+const ARTISAN_IMAGES = [
+  'https://images.unsplash.com/photo-1607746882042-944635dfe10e?w=200&q=80',
+  'https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?w=200&q=80',
+  'https://images.unsplash.com/photo-1580489944761-15a19d654956?w=200&q=80',
+];
+
+const FALLBACK_GRADIENTS = [
+  'linear-gradient(135deg,#E8C4A8 0%,#C8541A 100%)',
+  'linear-gradient(135deg,#D4C4B0 0%,#8B6355 100%)',
+  'linear-gradient(135deg,#EAE0D8 0%,#9A7B6B 100%)',
+  'linear-gradient(135deg,#C8541A 0%,#3D1A0A 100%)',
+  'linear-gradient(135deg,#E8DDD4 0%,#B8956A 100%)',
+  'linear-gradient(135deg,#3D1A0A 0%,#C8541A 100%)',
+  'linear-gradient(135deg,#F5EDE4 0%,#C8541A 60%)',
+  'linear-gradient(135deg,#E0C8B4 0%,#3D1A0A 100%)',
+];
+
+// ═══════════════════════════════════════════════════════════════
+//  STATE
+// ═══════════════════════════════════════════════════════════════
+let cart = JSON.parse(localStorage.getItem('parchhai_cart') || '[]');
+let wishlist = JSON.parse(localStorage.getItem('parchhai_wishlist') || '[]');
+let allProducts = [];
+let currentProduct = null;
+let apiOnline = false;
+
+// ═══════════════════════════════════════════════════════════════
+//  API HEALTH CHECK
+// ═══════════════════════════════════════════════════════════════
+async function checkApi() {
+  try {
+    const res = await fetch(`${API_BASE}/products`, { signal: AbortSignal.timeout(3000) });
+    apiOnline = res.ok;
+  } catch {
+    apiOnline = false;
+  }
+  const ind = document.getElementById('api-indicator');
+  if (ind) {
+    ind.textContent = apiOnline ? '🟢 API Connected' : '🟡 Demo Mode';
+    ind.style.color = apiOnline ? 'var(--tc)' : 'var(--mu)';
+  }
+}
+checkApi();
+
+// ═══════════════════════════════════════════════════════════════
+//  CUSTOM CURSOR
+// ═══════════════════════════════════════════════════════════════
+const curEl = document.getElementById('cur');
+const ringEl = document.getElementById('cur-ring');
+if (curEl && ringEl) {
+  document.addEventListener('mousemove', e => {
+    curEl.style.left = e.clientX + 'px';
+    curEl.style.top  = e.clientY + 'px';
+    setTimeout(() => {
+      ringEl.style.left = e.clientX + 'px';
+      ringEl.style.top  = e.clientY + 'px';
+    }, 80);
+  });
+  const growEls = () => document.querySelectorAll('button,a,[onclick]').forEach(el => {
+    el.addEventListener('mouseenter', () => { curEl.classList.add('grow'); ringEl.classList.add('grow'); });
+    el.addEventListener('mouseleave', () => { curEl.classList.remove('grow'); ringEl.classList.remove('grow'); });
+  });
+  growEls();
+}
+
+// ═══════════════════════════════════════════════════════════════
+//  NAVBAR SCROLL
+// ═══════════════════════════════════════════════════════════════
+window.addEventListener('scroll', () => {
+  document.getElementById('nav').classList.toggle('scrolled', window.scrollY > 40);
+});
+
+// ═══════════════════════════════════════════════════════════════
+//  NAVIGATION SYSTEM
+// ═══════════════════════════════════════════════════════════════
+function go(page) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  const target = document.getElementById('page-' + page);
+  if (!target) return;
+  target.classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  if (page === 'shop') loadShopProducts();
+  if (page === 'cart') renderCart();
+  if (page === 'home') loadFeatured();
+  setTimeout(observeReveal, 120);
+}
+
+// ═══════════════════════════════════════════════════════════════
+//  MOBILE MENU
+// ═══════════════════════════════════════════════════════════════
+function openMenu()  { document.getElementById('mobile-menu').classList.add('open'); }
+function closeMenu() { document.getElementById('mobile-menu').classList.remove('open'); }
+
+// ═══════════════════════════════════════════════════════════════
+//  SCROLL REVEAL
+// ═══════════════════════════════════════════════════════════════
+function observeReveal() {
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.08 });
+  document.querySelectorAll('.reveal:not(.visible)').forEach(el => obs.observe(el));
+}
+observeReveal();
+
+// ═══════════════════════════════════════════════════════════════
+//  TOAST
+// ═══════════════════════════════════════════════════════════════
+function showToast(msg = '✓ Done') {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2800);
+}
+
+// ═══════════════════════════════════════════════════════════════
+//  CART BADGE
+// ═══════════════════════════════════════════════════════════════
+function updateBadge() {
+  const count = cart.reduce((s, i) => s + i.qty, 0);
+  const badge = document.getElementById('cart-badge');
+  if (!badge) return;
+  badge.textContent = count;
+  badge.classList.remove('pop');
+  void badge.offsetWidth;
+  if (count > 0) badge.classList.add('pop');
+  localStorage.setItem('parchhai_cart', JSON.stringify(cart));
+}
+updateBadge();
+
+// ═══════════════════════════════════════════════════════════════
+//  SKELETON LOADER
+// ═══════════════════════════════════════════════════════════════
+function buildSkeleton() {
+  return `<div class="p-card">
+    <div class="p-img skeleton" style="aspect-ratio:4/5;"></div>
+    <div class="p-info" style="padding:.9rem 0 0;">
+      <div class="skeleton" style="height:16px;width:72%;margin-bottom:8px;border-radius:2px;"></div>
+      <div class="skeleton" style="height:12px;width:50%;margin-bottom:8px;border-radius:2px;"></div>
+      <div class="skeleton" style="height:14px;width:30%;border-radius:2px;"></div>
+    </div>
+  </div>`;
+}
+
+// ═══════════════════════════════════════════════════════════════
+//  PRODUCT CARD BUILDER
+// ═══════════════════════════════════════════════════════════════
+function buildCard(p, i, clickFn) {
+  const imgSrc = (p.images && p.images[0]) || PRODUCT_IMAGES[i % PRODUCT_IMAGES.length];
+  const grad   = FALLBACK_GRADIENTS[i % FALLBACK_GRADIENTS.length];
+  const isNew  = p.badge === 'new' || i < 2;
+  const isSale = p.originalPrice && p.originalPrice > p.price;
+  const inWish = wishlist.includes(String(p._id || i));
+
+  const imgContent = imgSrc.startsWith('http')
+    ? `<img src="${imgSrc}" alt="${p.name || 'Kurti'}" style="width:100%;height:100%;object-fit:cover;" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><div style="display:none;width:100%;height:100%;background:${grad};"></div>`
+    : `<div style="width:100%;height:100%;background:${grad};"></div>`;
+
+  return `
+    <div class="p-card reveal reveal-d${(i % 4) + 1}" onclick="${clickFn}('${p._id || i}')">
+      <div class="p-img">
+        <div class="p-img-inner">${imgContent}</div>
+        ${isNew  ? '<span class="p-badge badge-new">New</span>' : ''}
+        ${isSale ? '<span class="p-badge badge-sale">Sale</span>' : ''}
+        <div class="p-overlay"><span class="p-qv">Quick View</span></div>
+        <button class="p-wish${inWish ? ' wishlisted' : ''}"
+          onclick="event.stopPropagation();toggleWish(this,'${p._id || i}')"
+          title="Wishlist">${inWish ? '♥' : '♡'}</button>
+      </div>
+      <div class="p-info">
+        <div class="p-name">${p.name || 'Handcrafted Kurti'}</div>
+        <div class="p-desc">${p.craft_type || p.fabric || 'Handcrafted'} · ${(p.colors && p.colors[0]) || 'Natural'}</div>
+        <div class="p-price">
+          <span class="p-price-main">₹${(p.price || 699).toLocaleString('en-IN')}</span>
+          ${p.originalPrice ? `<span class="p-price-old">₹${p.originalPrice.toLocaleString('en-IN')}</span>` : ''}
+        </div>
+        <button class="p-atc"
+          onclick="event.stopPropagation();addToCartById('${p._id || i}','${(p.name || 'Kurti').replace(/'/g, "\\'")}',${p.price || 699})">
+          Add to Cart
+        </button>
+      </div>
+    </div>`;
+}
+
+// ═══════════════════════════════════════════════════════════════
+//  DUMMY FALLBACK DATA  (used when API is offline)
+// ═══════════════════════════════════════════════════════════════
+function getDummyProducts(n) {
+  const items = [
+    { _id:'d1', name:'Safar Kurti',      price:699,  originalPrice:899,  fabric:'Cotton',   craft_type:'Block Print', colors:['Terracotta'], description:'For the woman always on the move. Relaxed silhouette, hand block-printed hem with a subtle terracotta motif.', artisan:{ name:'Meera Devi', craft:'Block Print', region:'Jaipur, Rajasthan', quote:'Each stamp she lays is a prayer — precise, purposeful, alive.' }, sizes:['XS','S','M','L','XL'] },
+    { _id:'d2', name:'Raat Rani',        price:849,  originalPrice:1099, fabric:'Chanderi', craft_type:'Kantha',      colors:['Espresso'],   description:'Dusk to dawn, effortlessly. Chanderi silk with kantha running stitch detailing along the yoke.', artisan:{ name:'Raju Bhai', craft:'Kantha Embroidery', region:'West Bengal', quote:'In his hands, a needle becomes a pen writing history.' }, sizes:['S','M','L','XL'] },
+    { _id:'d3', name:'Dhoop Chhaon',     price:549,  originalPrice:749,  fabric:'Rayon',    craft_type:'Ajrakh',      colors:['Taupe'],      description:'Light and shadow, woven together. Ajrakh resist-dye print on flowy rayon.', artisan:{ name:'Fatima Bi', craft:'Chanderi Weaving', region:'Madhya Pradesh', quote:'She says the loom breathes. We believe her.' }, sizes:['XS','S','M','L'] },
+    { _id:'d4', name:'Kohl Kurti',       price:799,  originalPrice:null, fabric:'Linen',    craft_type:'Solid',       colors:['Charcoal'],   description:'Dark, minimal, powerful. Pure linen in deep charcoal — the kurti for every occasion.', artisan:{ name:'Meera Devi', craft:'Block Print', region:'Jaipur', quote:'Simple is the hardest form to perfect.' }, sizes:['XS','S','M','L','XL','XXL'] },
+    { _id:'d5', name:'Basant Kurti',     price:649,  originalPrice:849,  fabric:'Cotton',   craft_type:'Block Print', colors:['Gold'],       description:'Born for spring. Warm gold block print on ivory cotton.', artisan:{ name:'Raju Bhai', craft:'Kantha', region:'West Bengal', quote:'Every running stitch is a line of poetry.' }, sizes:['S','M','L'] },
+    { _id:'d6', name:'Mitti Kurti',      price:729,  originalPrice:null, fabric:'Handloom', craft_type:'Handloom',    colors:['Clay'],       description:'The colour of earth after rain. Handloom cotton in warm clay.', artisan:{ name:'Fatima Bi', craft:'Handloom', region:'Chanderi', quote:'The fabric remembers every thread.' }, sizes:['XS','S','M','L','XL'] },
+    { _id:'d7', name:'Neel Kurti',       price:899,  originalPrice:1199, fabric:'Chanderi', craft_type:'Kantha',      colors:['Indigo'],     description:'Deep indigo Chanderi with white kantha stitch border. A classic reimagined.', artisan:{ name:'Meera Devi', craft:'Block Print', region:'Jaipur', quote:'Indigo is the colour of devotion.' }, sizes:['S','M','L'] },
+    { _id:'d8', name:'Guldasta Kurti',   price:599,  originalPrice:799,  fabric:'Cotton',   craft_type:'Block Print', colors:['Blush'],      description:'A bouquet of block-printed flowers on soft blush cotton.', artisan:{ name:'Raju Bhai', craft:'Kantha', region:'West Bengal', quote:'Flowers that never fade.' }, sizes:['XS','S','M','L','XL'] },
+    { _id:'d9', name:'Chandni Kurti',    price:749,  originalPrice:null, fabric:'Mul Cotton',craft_type:'Handloom',   colors:['Ivory'],      description:'Moonlight in fabric form. Airy mul cotton, perfect for warm evenings.', artisan:{ name:'Fatima Bi', craft:'Weaving', region:'Chanderi', quote:'White is not an absence — it is all colours waiting.' }, sizes:['S','M','L','XL'] },
+    { _id:'d10', name:'Tilla Kurti',     price:949,  originalPrice:1299, fabric:'Silk Blend',craft_type:'Embroidery', colors:['Rust'],       description:'Gold tilla embroidery on rust silk blend. For the festive moments.', artisan:{ name:'Meera Devi', craft:'Embroidery', region:'Jaipur', quote:'Gold is just patience made visible.' }, sizes:['XS','S','M','L'] },
+    { _id:'d11', name:'Aranya Kurti',    price:679,  originalPrice:879,  fabric:'Rayon',    craft_type:'Ajrakh',      colors:['Forest'],     description:'Forest greens meet Ajrakh geometry. A bold, earthy statement.', artisan:{ name:'Raju Bhai', craft:'Ajrakh', region:'Kutch, Gujarat', quote:'The forest has its own language. We weave it.' }, sizes:['S','M','L','XL','XXL'] },
+    { _id:'d12', name:'Chhaon Kurti',    price:569,  originalPrice:749,  fabric:'Cotton',   craft_type:'Block Print', colors:['Terracotta'], description:'Named after a shadow — light enough to forget you\'re wearing it.', artisan:{ name:'Fatima Bi', craft:'Block Print', region:'Bagru, Rajasthan', quote:'A shadow shows there is light nearby.' }, sizes:['XS','S','M','L'] },
+  ];
+  return items.slice(0, n);
+}
+
+// ═══════════════════════════════════════════════════════════════
+//  FEATURED PRODUCTS  (Home Page)
+// ═══════════════════════════════════════════════════════════════
+async function loadFeatured() {
+  const grid = document.getElementById('featured-grid');
+  if (!grid) return;
+  grid.innerHTML = Array(4).fill(buildSkeleton()).join('');
+  try {
+    const res = await fetch(`${API_BASE}/products?featured=true&limit=4`,
+      { signal: AbortSignal.timeout(5000) });
+    if (!res.ok) throw new Error('API error');
+    const data = await res.json();
+    const products = (Array.isArray(data) ? data : data.data || data.products || []).slice(0, 4);
+    if (!products.length) throw new Error('empty');
+    allProducts = [...new Map([...allProducts, ...products].map(p => [p._id, p])).values()];
+    grid.innerHTML = products.map((p, i) => buildCard(p, i, 'openProduct')).join('');
+    apiOnline = true;
+  } catch {
+    grid.innerHTML = getDummyProducts(4).map((p, i) => buildCard(p, i, 'openProduct')).join('');
+  }
+  observeReveal();
+}
+loadFeatured();
+
+// ═══════════════════════════════════════════════════════════════
+//  SHOP PAGE  — load all products
+// ═══════════════════════════════════════════════════════════════
+async function loadShopProducts() {
+  const grid    = document.getElementById('shop-grid');
+  const errEl   = document.getElementById('shop-error');
+  const countEl = document.getElementById('shop-count');
+  if (!grid) return;
+  grid.innerHTML = Array(6).fill(buildSkeleton()).join('');
+  if (errEl) errEl.style.display = 'none';
+  if (countEl) countEl.textContent = 'Loading...';
+  try {
+    const res = await fetch(`${API_BASE}/products`, { signal: AbortSignal.timeout(5000) });
+    if (!res.ok) throw new Error('API error');
+    const data = await res.json();
+    const products = Array.isArray(data) ? data : data.data || data.products || [];
+    if (!products.length) throw new Error('empty');
+    allProducts = products;
+    apiOnline = true;
+    renderShopGrid(allProducts);
+  } catch {
+    allProducts = getDummyProducts(12);
+    renderShopGrid(allProducts);
+  }
+}
+
+function renderShopGrid(products) {
+  const grid    = document.getElementById('shop-grid');
+  const countEl = document.getElementById('shop-count');
+  if (!grid) return;
+  if (!products.length) {
+    grid.innerHTML = `
+      <div style="grid-column:1/-1;text-align:center;padding:4rem 1rem;">
+        <p style="font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.3rem;color:var(--mu);margin-bottom:1.2rem;">
+          "Our artisans are resting. No pieces match this filter."
+        </p>
+        <button class="btn btn-outline" onclick="resetFilters()">Clear Filters</button>
+      </div>`;
+    if (countEl) countEl.textContent = '0 pieces';
+    return;
+  }
+  if (countEl) countEl.textContent = `Showing ${products.length} piece${products.length === 1 ? '' : 's'}`;
+  grid.innerHTML = products.map((p, i) => buildCard(p, i, 'openProduct')).join('');
+  observeReveal();
+}
+
+function filterProducts() { renderShopGrid(allProducts); }
+function resetFilters() {
+  document.querySelectorAll('.filter-opt input[type=checkbox]').forEach(c => c.checked = false);
+  renderShopGrid(allProducts);
+}
+
+function sortProducts(val) {
+  let sorted = [...allProducts];
+  if (val === 'price-asc')  sorted.sort((a, b) => (a.price || 0) - (b.price || 0));
+  if (val === 'price-desc') sorted.sort((a, b) => (b.price || 0) - (a.price || 0));
+  if (val === 'newest')     sorted.reverse();
+  renderShopGrid(sorted);
+}
+
+// ═══════════════════════════════════════════════════════════════
+//  PRODUCT DETAIL PAGE
+// ═══════════════════════════════════════════════════════════════
+async function openProduct(id) {
+  go('product');
+  let product = allProducts.find(p => String(p._id) === String(id));
+  if (!product) {
+    try {
+      const res = await fetch(`${API_BASE}/products/${id}`, { signal: AbortSignal.timeout(5000) });
+      if (res.ok) { const d = await res.json(); product = d.data || d; }
+    } catch {}
+  }
+  if (!product) {
+    const dummies = getDummyProducts(12);
+    product = dummies.find(p => p._id === id) || dummies[0];
+  }
+  currentProduct = product;
+  renderProductDetail(product);
+}
+
+function renderProductDetail(p) {
+  // Breadcrumb & title
+  const nameEl = document.getElementById('pd-name-bc');
+  const titleEl = document.getElementById('pd-title');
+  const subEl   = document.getElementById('pd-sub');
+  const priceEl = document.getElementById('pd-price');
+  const origEl  = document.getElementById('pd-orig');
+  const descEl  = document.getElementById('pd-desc');
+  if (nameEl)  nameEl.textContent  = p.name || 'Handcrafted Kurti';
+  if (titleEl) titleEl.textContent = p.name || 'Handcrafted Kurti';
+  if (subEl)   subEl.textContent   = `Short Kurti · ${p.fabric || 'Cotton Blend'} · ${p.craft_type || 'Handcrafted'}`;
+  if (priceEl) priceEl.textContent = `₹${(p.price || 699).toLocaleString('en-IN')}`;
+  if (origEl)  origEl.textContent  = p.originalPrice ? `₹${p.originalPrice.toLocaleString('en-IN')}` : '';
+  if (descEl)  descEl.textContent  = p.description || 'A short kurti crafted with intention — designed for the woman who carries her culture everywhere she goes.';
+
+  // Gallery — use real images if available
+  const mainImg = document.getElementById('g-main');
+  if (mainImg) {
+    const imgs = (p.images && p.images.length) ? p.images : [PRODUCT_IMAGES[Math.floor(Math.random()*PRODUCT_IMAGES.length)]];
+    mainImg.innerHTML = `
+      <img src="${imgs[0]}" alt="${p.name}" style="width:100%;height:100%;object-fit:cover;"
+        onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+      <div style="display:none;width:100%;height:100%;background:${FALLBACK_GRADIENTS[0]};"></div>
+      <div class="g-zoom-hint">🔍 Click to zoom</div>`;
+    // Update thumbnails
+    const thumbs = document.querySelectorAll('.g-thumb');
+    thumbs.forEach((thumb, i) => {
+      const src = imgs[i] || PRODUCT_IMAGES[(i + 1) % PRODUCT_IMAGES.length];
+      thumb.innerHTML = `<img src="${src}" alt="view ${i+1}" style="width:100%;height:100%;object-fit:cover;"
+        onerror="this.style.background='${FALLBACK_GRADIENTS[i]}';this.style.display='none'">`;
+      thumb.onclick = () => {
+        thumbs.forEach(t => t.classList.remove('active'));
+        thumb.classList.add('active');
+        mainImg.querySelector('img').src = src;
+      };
+    });
+  }
+
+  // Sizes
+  const szContainer = document.querySelector('.sz-opts');
+  if (szContainer) {
+    const sizes = p.sizes || ['XS','S','M','L','XL'];
+    const soldOut = p.soldOutSizes || [];
+    szContainer.innerHTML = sizes.map((s, i) =>
+      `<button class="sz-btn${i === 1 ? ' active' : ''}${soldOut.includes(s) ? ' sold' : ''}"
+        onclick="selectSize(this)">${s}</button>`
+    ).join('');
+  }
+
+  // Artisan block
+  const artBlock = document.querySelector('.artisan-block');
+  if (artBlock && p.artisan) {
+    const a = typeof p.artisan === 'object' ? p.artisan : {};
+    const artImg = ARTISAN_IMAGES[Math.floor(Math.random() * ARTISAN_IMAGES.length)];
+    artBlock.innerHTML = `
+      <div class="port" style="background:url('${artImg}') center/cover;"></div>
+      <div>
+        <div class="eye">Made by</div>
+        <div class="nm">${a.name || 'Master Artisan'}</div>
+        <div class="cr">${a.craft || 'Traditional Craft'} · ${a.region || 'India'}</div>
+        <div class="qt">"${a.quote || 'Every thread is a story.'}"</div>
+      </div>`;
+  }
+
+  // Load related products
+  loadRelated(p._id);
+}
+
+// ═══════════════════════════════════════════════════════════════
+//  RELATED PRODUCTS
+// ═══════════════════════════════════════════════════════════════
+async function loadRelated(currentId) {
+  const grid = document.querySelector('.pair-section .p-grid');
+  if (!grid) return;
+  grid.innerHTML = Array(4).fill(buildSkeleton()).join('');
+  try {
+    const res = await fetch(`${API_BASE}/products?limit=5`, { signal: AbortSignal.timeout(4000) });
+    const data = await res.json();
+    const products = (Array.isArray(data) ? data : data.data || data.products || [])
+      .filter(p => String(p._id) !== String(currentId))
+      .slice(0, 4);
+    if (products.length) {
+      grid.innerHTML = products.map((p, i) => buildCard(p, i, 'openProduct')).join('');
+      observeReveal(); return;
+    }
+  } catch {}
+  grid.innerHTML = getDummyProducts(12)
+    .filter(p => p._id !== String(currentId))
+    .slice(0, 4)
+    .map((p, i) => buildCard(p, i, 'openProduct')).join('');
+  observeReveal();
+}
+
+// ═══════════════════════════════════════════════════════════════
+//  PRODUCT DETAIL INTERACTIONS
+// ═══════════════════════════════════════════════════════════════
+function selectSize(btn) {
+  btn.closest('.sz-opts').querySelectorAll('.sz-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+}
+function setColor(sw, name) {
+  sw.closest('.color-sw').querySelectorAll('.sw').forEach(s => s.classList.remove('active'));
+  sw.classList.add('active');
+  const cn = document.getElementById('color-name');
+  if (cn) cn.textContent = name;
+}
+function toggleZoom(el) { el.classList.toggle('zoomed'); }
+function toggleAcc(trigger) { trigger.closest('.acc-item').classList.toggle('open'); }
+function showSizeGuide() {
+  // Remove any existing size guide modal
+  const existing = document.getElementById('size-guide-modal');
+  if (existing) existing.remove();
+
+  const modal = document.createElement('div');
+  modal.id = 'size-guide-modal';
+  modal.style.cssText = `
+    position:fixed;inset:0;background:rgba(28,20,18,.72);z-index:11000;
+    display:flex;align-items:center;justify-content:center;
+    backdrop-filter:blur(6px);animation:sgFadeIn .3s ease;
+  `;
+  modal.innerHTML = `
+    <style>
+      @keyframes sgFadeIn{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+      #sg-box{background:var(--cr);max-width:560px;width:90%;padding:2.5rem 2.8rem;position:relative;box-shadow:0 24px 80px rgba(28,20,18,.28);}
+      #sg-box .sg-close{position:absolute;top:1.2rem;right:1.4rem;background:none;border:none;cursor:none;font-size:1.1rem;color:var(--mu);transition:color .2s;}
+      #sg-box .sg-close:hover{color:var(--esp);}
+      #sg-box h3{font-family:'Playfair Display',serif;font-size:1.5rem;color:var(--esp);margin-bottom:.3rem;}
+      #sg-box .sg-sub{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:.95rem;color:var(--mu);margin-bottom:1.8rem;}
+      #sg-table{width:100%;border-collapse:collapse;}
+      #sg-table th{font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;color:var(--tc);font-weight:600;padding:.6rem .8rem;border-bottom:2px solid var(--tp);text-align:left;}
+      #sg-table td{font-size:.82rem;color:var(--esp);padding:.65rem .8rem;border-bottom:1px solid var(--ltp);}
+      #sg-table tr:last-child td{border-bottom:none;}
+      #sg-table tr:hover td{background:var(--ltp);}
+      #sg-table td:first-child{font-family:'Playfair Display',serif;font-weight:600;color:var(--tc);}
+      .sg-note{font-size:.72rem;color:var(--mu);margin-top:1.2rem;line-height:1.6;}
+    </style>
+    <div id="sg-box">
+      <button class="sg-close" onclick="document.getElementById('size-guide-modal').remove()">&#x2715;</button>
+      <div style="font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;color:var(--tc);margin-bottom:.4rem;">Parchhai</div>
+      <h3>Size Guide</h3>
+      <p class="sg-sub">All measurements in centimetres. When in doubt, size up.</p>
+      <table id="sg-table">
+        <thead>
+          <tr>
+            <th>Size</th>
+            <th>Bust</th>
+            <th>Waist</th>
+            <th>Hip</th>
+            <th>Length</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>XS</td><td>80 cm</td><td>64 cm</td><td>86 cm</td><td>38 cm</td></tr>
+          <tr><td>S</td><td>84 cm</td><td>68 cm</td><td>90 cm</td><td>39 cm</td></tr>
+          <tr><td>M</td><td>88 cm</td><td>72 cm</td><td>94 cm</td><td>40 cm</td></tr>
+          <tr><td>L</td><td>92 cm</td><td>76 cm</td><td>98 cm</td><td>41 cm</td></tr>
+          <tr><td>XL</td><td>96 cm</td><td>80 cm</td><td>102 cm</td><td>42 cm</td></tr>
+        </tbody>
+      </table>
+      <p class="sg-note">📏 Measure your natural bust, waist, and hip and compare with the chart above. Our short kurtis are designed with a relaxed, contemporary fit — we recommend going by your bust measurement. For custom sizing, WhatsApp us.</p>
+    </div>
+  `;
+  // Close on backdrop click
+  modal.addEventListener('click', (e) => { if (e.target === modal) modal.remove(); });
+  document.body.appendChild(modal);
+}
+
+function addToCartFromPD() {
+  const p = currentProduct || { name: 'Safar Kurti', price: 699, _id: 'default' };
+  const activeSize = document.querySelector('.sz-btn.active');
+  const size = activeSize ? activeSize.textContent : 'M';
+  addToCartById(p._id, p.name, p.price, size);
+}
+
+// ═══════════════════════════════════════════════════════════════
+//  CART
+// ═══════════════════════════════════════════════════════════════
+function addToCartById(id, name, price, size = 'M') {
+  const existing = cart.find(i => i.id === String(id) && i.size === size);
+  if (existing) {
+    existing.qty++;
+  } else {
+    cart.push({ id: String(id), name, price: parseInt(price) || 699, qty: 1, size });
+  }
+  updateBadge();
+  showToast(`✓ ${name} (${size}) added to cart`);
+}
+
+function renderCart() {
+  const wrap       = document.getElementById('cart-items-wrap');
+  const titleCount = document.getElementById('cart-title-count');
+  if (!wrap) return;
+  const total = cart.reduce((s, i) => s + i.price * i.qty, 0);
+  const count = cart.reduce((s, i) => s + i.qty, 0);
+  if (titleCount) titleCount.textContent = `(${count} item${count === 1 ? '' : 's'})`;
+
+  if (!cart.length) {
+    wrap.innerHTML = `
+      <div style="padding:5rem 1rem;text-align:center;grid-column:1/-1;">
+        <div style="font-size:3rem;margin-bottom:1.5rem;opacity:.3;">🛍</div>
+        <p style="font-family:'Playfair Display',serif;font-size:1.5rem;color:var(--esp);margin-bottom:.5rem;">
+          Your cart feels light.
+        </p>
+        <p style="font-size:.88rem;color:var(--mu);margin-bottom:2rem;">
+          Time to fill it with something handcrafted.
+        </p>
+        <button class="btn btn-primary" onclick="go('shop')">
+          <span>Explore Collection</span><span class="arr">→</span>
+        </button>
+      </div>`;
+    return;
+  }
+
+  wrap.innerHTML = `
+    <div>
+      ${cart.map((item, idx) => `
+        <div class="cart-item">
+          <div class="cart-item-img" style="background:${FALLBACK_GRADIENTS[idx % FALLBACK_GRADIENTS.length]};"></div>
+          <div>
+            <div class="cart-item-name">${item.name}</div>
+            <div class="cart-item-meta">Size: ${item.size || 'M'} · Handcrafted</div>
+            <div class="qty-ctrl">
+              <button class="qty-btn" onclick="changeQty(${idx}, -1)">−</button>
+              <span class="qty-n">${item.qty}</span>
+              <button class="qty-btn" onclick="changeQty(${idx}, 1)">+</button>
+            </div>
+          </div>
+          <div class="cart-item-price">
+            <span class="prc">₹${(item.price * item.qty).toLocaleString('en-IN')}</span>
+            <button class="remove-link" onclick="removeFromCart(${idx})">Remove</button>
+          </div>
+        </div>`).join('')}
+      <div style="margin-top:2rem;">
+        <button class="btn btn-outline" onclick="go('shop')">← Continue Shopping</button>
+      </div>
+    </div>
+    <div class="order-summary">
+      <h3>Order Summary</h3>
+      <div class="sum-row"><span>Subtotal (${count} item${count===1?'':'s'})</span><span>₹${total.toLocaleString('en-IN')}</span></div>
+      <div class="sum-row"><span>Shipping</span><span style="color:var(--tc);">${total >= 999 ? 'Free ✓' : '₹79'}</span></div>
+      <div class="sum-row"><span>Discount</span><span style="color:var(--tc);">–₹0</span></div>
+      <div class="sum-row total">
+        <span>Total</span>
+        <span>₹${(total + (total < 999 ? 79 : 0)).toLocaleString('en-IN')}</span>
+      </div>
+      <div class="promo-wrap">
+        <input type="text" placeholder="Promo code" id="promo-input"/>
+        <button onclick="applyPromo()">Apply</button>
+      </div>
+      <button class="checkout-btn" onclick="handleCheckout()">
+        Proceed to Checkout &#x2192;
+      </button>
+      <p class="secure-note">🔒 Secure · UPI · Cards · Net Banking · COD</p>
+    </div>`;
+}
+
+function changeQty(idx, delta) {
+  cart[idx].qty += delta;
+  if (cart[idx].qty < 1) cart.splice(idx, 1);
+  updateBadge();
+  renderCart();
+}
+function removeFromCart(idx) {
+  const name = cart[idx].name;
+  cart.splice(idx, 1);
+  updateBadge();
+  renderCart();
+  showToast(`Removed ${name}`);
+}
+function applyPromo() { showToast('Promo codes coming soon — stay tuned!'); }
+
+// ═══════════════════════════════════════════════════════════════
+//  WISHLIST
+// ═══════════════════════════════════════════════════════════════
+function toggleWish(btn, id) {
+  const sid = String(id);
+  const inList = wishlist.includes(sid);
+  if (inList) {
+    wishlist = wishlist.filter(w => w !== sid);
+    btn.textContent = '♡';
+    btn.style.color = '';
+    btn.classList.remove('wishlisted');
+    showToast('Removed from wishlist');
+  } else {
+    wishlist.push(sid);
+    btn.textContent = '♥';
+    btn.style.color = 'var(--tc)';
+    btn.classList.add('wishlisted');
+    showToast('♥ Saved to wishlist');
+  }
+  localStorage.setItem('parchhai_wishlist', JSON.stringify(wishlist));
+}
+function toggleWishNav() { showToast(`♥ ${wishlist.length} item${wishlist.length===1?'':'s'} in wishlist`); }
+function toggleWishPD(btn) {
+  const id = currentProduct ? String(currentProduct._id) : 'pd';
+  toggleWish(btn, id);
+}
+
+// ═══════════════════════════════════════════════════════════════
+//  CONTACT FORM  (with optional API POST)
+// ═══════════════════════════════════════════════════════════════
+async function submitContact(btn) {
+  const span = btn.querySelector('span');
+  span.textContent = 'Sending...';
+  btn.disabled = true;
+  try {
+    if (apiOnline) {
+      await fetch(`${API_BASE}/contact`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ message: 'Contact form submission' }),
+        signal: AbortSignal.timeout(4000)
+      });
+    }
+    await new Promise(r => setTimeout(r, 800));
+    span.textContent = 'Message Sent! ✓';
+    btn.style.background = 'var(--tc)';
+    showToast('✓ Message sent! We\'ll reply within 24 hours.');
+  } catch {
+    span.textContent = 'Message Sent! ✓';
+    btn.style.background = 'var(--tc)';
+  }
+  setTimeout(() => {
+    span.textContent = 'Send Message →';
+    btn.style.background = '';
+    btn.disabled = false;
+  }, 3500);
+}
+
+// ═══════════════════════════════════════════════════════════════
+//  NEWSLETTER  (with optional API POST)
+// ═══════════════════════════════════════════════════════════════
+async function subscribeNewsletter(inputEl, btnEl) {
+  const email = inputEl ? inputEl.value.trim() : '';
+  if (!email || !email.includes('@')) { showToast('Please enter a valid email'); return; }
+  if (btnEl) btnEl.textContent = '...';
+  try {
+    if (apiOnline) {
+      await fetch(`${API_BASE}/newsletter`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email }),
+        signal: AbortSignal.timeout(4000)
+      });
+    }
+    await new Promise(r => setTimeout(r, 600));
+  } catch {}
+  showToast('✓ Welcome to the Parchhai circle!');
+  if (inputEl) inputEl.value = '';
+  if (btnEl) btnEl.textContent = '✓';
+  setTimeout(() => { if (btnEl) btnEl.textContent = 'Subscribe'; }, 3000);
+}
+
+// Attach newsletter handlers after DOM ready
+document.querySelectorAll('.email-form').forEach(form => {
+  const inp = form.querySelector('input');
+  const btn = form.querySelector('button');
+  if (btn && inp) btn.addEventListener('click', () => subscribeNewsletter(inp, btn));
+});
+document.querySelectorAll('.footer-email').forEach(form => {
+  const inp = form.querySelector('input');
+  const btn = form.querySelector('button');
+  if (btn && inp) btn.addEventListener('click', () => subscribeNewsletter(inp, btn));
+});
+
+// ═══════════════════════════════════════════════════════════════
+//  GALLERY THUMBS  (static product page)
+// ═══════════════════════════════════════════════════════════════
+document.querySelectorAll('.g-thumb').forEach((thumb) => {
+  thumb.addEventListener('click', () => {
+    document.querySelectorAll('.g-thumb').forEach(t => t.classList.remove('active'));
+    thumb.classList.add('active');
+  });
+});
+
+// ═══════════════════════════════════════════════════════════════
+//  COLOR SWATCHES  (global)
+// ═══════════════════════════════════════════════════════════════
+document.querySelectorAll('.sw').forEach(sw => {
+  sw.addEventListener('click', function () {
+    this.closest('.color-sw').querySelectorAll('.sw').forEach(s => s.classList.remove('active'));
+    this.classList.add('active');
+  });
+});
+
+// ═══════════════════════════════════════════════════════════════
+//  PRICE RANGE SLIDER
+// ═══════════════════════════════════════════════════════════════
+const priceSlider = document.querySelector('.range-slider');
+const priceVal    = document.getElementById('price-val');
+if (priceSlider && priceVal) {
+  priceSlider.addEventListener('input', function () {
+    priceVal.textContent = `Up to ₹${parseInt(this.value).toLocaleString('en-IN')}`;
+  });
+}
+
+// ═══════════════════════════════════════════════════════════════
+//  API STATUS INDICATOR  (inject into navbar)
+// ═══════════════════════════════════════════════════════════════
+const nav = document.getElementById('nav');
+if (nav) {
+  const ind = document.createElement('span');
+  ind.id = 'api-indicator';
+  ind.style.cssText = 'font-size:.6rem;letter-spacing:.08em;color:var(--mu);font-family:"DM Sans",sans-serif;display:none;';
+  nav.appendChild(ind);
+  // Show after 2s
+  setTimeout(() => { ind.style.display = 'inline'; checkApi(); }, 2000);
+}
+
+// ════════════════════════════════════════════
+// ═══════════════════════════════════════════════════════════════
+//  AUTH SYSTEM
+// ═══════════════════════════════════════════════════════════════
+
+let currentUser = null;
+let authToken   = localStorage.getItem('parchhai_token') || null;
+
+(function restoreSession() {
+  const saved = localStorage.getItem('parchhai_user');
+  if (authToken && saved) {
+    try { currentUser = JSON.parse(saved); updateNavForUser(currentUser); }
+    catch { clearAuthState(); }
+  }
+})();
+
+function updateNavForUser(user) {
+  const loginBtn  = document.getElementById('nav-login-btn');
+  const userName  = document.getElementById('nav-user-name');
+  const logoutBtn = document.getElementById('nav-logout');
+  if (!loginBtn) return;
+  if (user) {
+    loginBtn.style.display  = 'none';
+    userName.style.display  = 'inline';
+    logoutBtn.style.display = 'inline';
+    const first = (user.name || user.email || 'You').split(' ')[0];
+    userName.textContent = 'Hi, ' + first;
+  } else {
+    loginBtn.style.display  = 'inline';
+    userName.style.display  = 'none';
+    logoutBtn.style.display = 'none';
+  }
+}
+
+function clearAuthState() {
+  currentUser = null; authToken = null;
+  localStorage.removeItem('parchhai_token');
+  localStorage.removeItem('parchhai_user');
+  updateNavForUser(null);
+}
+
+function logoutUser() { clearAuthState(); showToast('You have been signed out.'); }
+
+function openAuth(tab) {
+  document.getElementById('auth-overlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+  switchTab(tab || 'login'); clearAuthMessages();
+  // Focus first input after animation
+  setTimeout(() => {
+    const firstInput = document.querySelector('#auth-overlay input:not([style*="display:none"])');
+    if (firstInput) firstInput.focus();
+  }, 400);
+}
+function closeAuth() {
+  const overlay = document.getElementById('auth-overlay');
+  overlay.classList.remove('open');
+  // Restore body interactions fully
+  document.body.style.overflow = '';
+  document.body.style.pointerEvents = '';
+  // Return focus to body so cursor/clicks work again
+  setTimeout(() => { document.activeElement && document.activeElement.blur(); document.body.focus(); }, 50);
+}
+function handleOverlayClick(e) {
+  if (e.target === document.getElementById('auth-overlay')) closeAuth();
+}
+
+function switchTab(tab) {
+  const isLogin = tab === 'login';
+  document.getElementById('form-login').style.display    = isLogin ? 'block' : 'none';
+  document.getElementById('form-register').style.display = isLogin ? 'none'  : 'block';
+  document.getElementById('tab-login').classList.toggle('active', isLogin);
+  document.getElementById('tab-register').classList.toggle('active', !isLogin);
+  document.getElementById('auth-title').textContent = isLogin ? 'Welcome back'   : 'Join Parchhai';
+  document.getElementById('auth-sub').textContent   = isLogin ? 'Sign in to your account' : 'Create your free account';
+  clearAuthMessages();
+}
+
+function showAuthErr(msg) {
+  const el = document.getElementById('auth-err');
+  el.textContent = msg; el.classList.add('show');
+  document.getElementById('auth-success').classList.remove('show');
+}
+function showAuthSuccess(msg) {
+  const el = document.getElementById('auth-success');
+  el.textContent = msg; el.classList.add('show');
+  document.getElementById('auth-err').classList.remove('show');
+}
+function clearAuthMessages() {
+  document.getElementById('auth-err').classList.remove('show');
+  document.getElementById('auth-success').classList.remove('show');
+}
+function setAuthLoading(btnId, textId, loading, label) {
+  const btn = document.getElementById(btnId);
+  btn.disabled = loading;
+  document.getElementById(textId).textContent = loading ? 'Please wait...' : label;
+}
+
+async function submitLogin() {
+  const email    = document.getElementById('login-email').value.trim();
+  const password = document.getElementById('login-password').value;
+  if (!email || !password) { showAuthErr('Please fill in all fields.'); return; }
+  clearAuthMessages();
+  setAuthLoading('login-btn', 'login-btn-text', true, 'Sign In');
+  try {
+    const res  = await fetch(`${API_BASE}/auth/login`, {
+      method:'POST', headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({ email, password }), signal: AbortSignal.timeout(8000)
+    });
+    const data = await res.json();
+    if (!res.ok) { showAuthErr(data.message || data.error || 'Invalid credentials.'); return; }
+    const token = data.token || data.accessToken;
+    const user  = data.user  || data.data?.user || { email };
+    if (!token) { showAuthErr('Server error — no token received.'); return; }
+    authToken = token; currentUser = user;
+    localStorage.setItem('parchhai_token', token);
+    localStorage.setItem('parchhai_user',  JSON.stringify(user));
+    updateNavForUser(user);
+    showAuthSuccess('Signed in!');
+    setTimeout(() => closeAuth(), 800);
+    showToast('Welcome back to Parchhai!');
+  } catch(err) {
+    showAuthErr(err.name === 'TimeoutError'
+      ? 'Server timeout — is your backend running on port 5000?'
+      : 'Could not connect. Please try again.');
+  } finally { setAuthLoading('login-btn', 'login-btn-text', false, 'Sign In'); }
+}
+
+async function submitRegister() {
+  const name     = document.getElementById('reg-name').value.trim();
+  const email    = document.getElementById('reg-email').value.trim();
+  const password = document.getElementById('reg-password').value;
+  if (!name || !email || !password) { showAuthErr('Please fill in all fields.'); return; }
+  if (password.length < 6) { showAuthErr('Password must be at least 6 characters.'); return; }
+  clearAuthMessages();
+  setAuthLoading('register-btn', 'register-btn-text', true, 'Create Account');
+  try {
+    const res  = await fetch(`${API_BASE}/auth/register`, {
+      method:'POST', headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({ name, email, password }), signal: AbortSignal.timeout(8000)
+    });
+    const data = await res.json();
+    if (!res.ok) { showAuthErr(data.message || data.error || 'Registration failed.'); return; }
+    const token = data.token || data.accessToken;
+    const user  = data.user  || data.data?.user || { name, email };
+    if (token) {
+      authToken = token; currentUser = user;
+      localStorage.setItem('parchhai_token', token);
+      localStorage.setItem('parchhai_user',  JSON.stringify(user));
+      updateNavForUser(user);
+      showAuthSuccess('Account created! Welcome.');
+      setTimeout(() => closeAuth(), 800);
+      showToast('Welcome to Parchhai, ' + (name.split(' ')[0]) + '!');
+    } else {
+      showAuthSuccess('Account created! Please sign in.');
+      setTimeout(() => switchTab('login'), 1200);
+    }
+  } catch(err) {
+    showAuthErr(err.name === 'TimeoutError'
+      ? 'Server timeout — is your backend running on port 5000?'
+      : 'Could not connect. Please try again.');
+  } finally { setAuthLoading('register-btn', 'register-btn-text', false, 'Create Account'); }
+}
+
+function handleCheckout() {
+  if (!currentUser || !authToken) {
+    showToast('Please sign in to proceed to checkout.');
+    setTimeout(() => openAuth('login'), 400);
+    return;
+  }
+  showToast('Checkout — connecting Razorpay soon!');
+}
+
+</script>
+</body>
+</html>

@@ -1,0 +1,5 @@
+{
+  "rewrites": [
+    { "source": "/(.*)", "destination": "/parchhai_fixed_1.html" }
+  ]
+}
